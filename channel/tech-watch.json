@@ -1,0 +1,76 @@
+{
+  "about": "Tech watch list for ADI Communications. @GapHunter reads this file. Only an item with verified=true, an official source_url and evidence (a link or short quote) can enter the topic queue. Unverified items stay on the check list. Never state a release date, price or spec that is not on the official source.",
+  "checked_on": null,
+  "items": [
+    {
+      "topic": "Wi-Fi 8 routers and phones (IEEE 802.11bn)",
+      "service": "wifi",
+      "status": "watch",
+      "verified": false,
+      "source_url": "https://www.wi-fi.org/",
+      "evidence": null,
+      "angle": "What Wi-Fi 8 changes for thick walls and mesh backhaul, once official products exist. Do not state a date or speed until the Wi-Fi Alliance or the maker confirms it.",
+      "last_checked": null
+    },
+    {
+      "topic": "Starlink new hardware, mounts and plan changes",
+      "service": "starlink",
+      "status": "watch",
+      "verified": false,
+      "source_url": "https://www.starlink.com/updates",
+      "evidence": null,
+      "angle": "New dish, mount or plan changes that affect UK roof installs. Use only official SpaceX or Starlink updates.",
+      "last_checked": null
+    },
+    {
+      "topic": "Ajax new detectors, hubs and firmware",
+      "service": "ajax-alarm",
+      "status": "watch",
+      "verified": false,
+      "source_url": "https://ajax.systems/news/",
+      "evidence": null,
+      "angle": "New Ajax devices and firmware features Gary can fit. Confirm price and availability on the official page first.",
+      "last_checked": null
+    },
+    {
+      "topic": "Hikvision and Dahua AI camera ranges",
+      "service": "cctv",
+      "status": "watch",
+      "verified": false,
+      "source_url": "https://www.hikvision.com/en/newsroom/",
+      "evidence": null,
+      "angle": "New night-colour and AI detection models. Explain the feature, not a launch date, unless the maker confirms it.",
+      "last_checked": null
+    },
+    {
+      "topic": "Video doorbells with local storage",
+      "service": "video-doorbells",
+      "status": "watch",
+      "verified": false,
+      "source_url": "https://www.eufy.com/",
+      "evidence": null,
+      "angle": "Which doorbells record without a monthly plan. Test on a real job before recommending.",
+      "last_checked": null
+    },
+    {
+      "topic": "Freesat and European satellite channel changes",
+      "service": "european-satellite",
+      "status": "watch",
+      "verified": false,
+      "source_url": "https://www.freesat.co.uk/",
+      "evidence": null,
+      "angle": "Channel moves, new boxes and dish changes that affect UK viewers. Use official Freesat or satellite operator notices.",
+      "last_checked": null
+    },
+    {
+      "topic": "Ofcom and Openreach phone and copper changes",
+      "service": "telephone-engineer",
+      "status": "watch",
+      "verified": false,
+      "source_url": "https://www.ofcom.org.uk/",
+      "evidence": null,
+      "angle": "Changes to landlines, master sockets and broadband lines that affect homes in the service area.",
+      "last_checked": null
+    }
+  ]
+}
