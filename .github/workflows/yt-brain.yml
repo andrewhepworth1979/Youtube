@@ -1,0 +1,107 @@
+name: ADI brain (daily learning loop)
+
+# Runs in the cloud with no PC. Each run reads the repo (SOUL.md, MEMORY.md, channel/),
+# learns from any exports committed under data/, updates MEMORY.md and channel/lessons.md,
+# and commits the result back so memory survives between runs.
+#
+# Add exports before the run if you want learning from real numbers:
+#   data/retention/<name>.csv  (YouTube Studio audience retention export)
+#   data/analytics/<name>.json (optional: { "videos": [ { "title", "ctr", "avg_view_pct", "views" } ] })
+# Learning never invents numbers. With no exports it still lists the next unbuilt briefs.
+
+on:
+  schedule:
+    - cron: "5 8 * * *"   # 08:05 UTC = 00:05 Pacific
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "learn, or learn+build (build makes one animation Short and gates it)"
+        default: "learn"
+        type: choice
+        options: [learn, learn+build]
+      brief:
+        description: "Animation brief id for build (optional)"
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-brain
+  cancel-in-progress: false
+
+jobs:
+  brain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Vendor repos (retention scorers for ./yt adi; studio only for builds)
+        run: |
+          set -e
+          bash tools/bootstrap-vendor.sh || true
+          test -d vendor/retention || (git clone --quiet --depth 1 https://github.com/Jakeschincariol/youtube-agent-skill.git vendor/retention)
+
+      - name: Daily learning loop
+        run: |
+          set -e
+          FLAG=""
+          if [ "$(date -u +%u)" = "1" ]; then FLAG="--weekly"; fi
+          if [ -x ./yt ] && [ -f bin/adi.mjs ]; then
+            ./yt learn --days 7 $FLAG
+          else
+            echo "ADI engine files are not in this repo yet; running the brain core only."
+            node bin/learn.mjs --days 7 $FLAG
+          fi
+          echo "--- report ---"
+          cat out/adi/learning-report.md
+
+      - name: Optional build (animation Short, gated, never uploaded)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'learn+build' }}
+        env:
+          BRIEF: ${{ inputs.brief }}
+        run: |
+          set -e
+          if [ ! -f bin/adi.mjs ] || [ ! -f channel/adi-services.json ]; then
+            echo "ADI engine files are not in this repo yet; skipping the build."
+            exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r vendor/studio/requirements.txt
+          npm install --no-audit --no-fund
+          ID="${BRIEF:-cctv-animation}"
+          ./yt adi make "$ID"
+          PID=$(ls -t vendor/studio/projects | head -1)
+          ./yt gate "$PID"
+
+      - name: Commit memory back to the repo
+        run: |
+          set -e
+          git config user.name "ADI brain"
+          git config user.email "actions@users.noreply.github.com"
+          for f in MEMORY.md channel/lessons.md PERFORMANCE_LOG.json out/adi/learning-report.md out/adi/learning-report.json; do
+            [ -f "$f" ] && git add -f "$f"
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing new to remember."
+          else
+            git commit -m "brain: daily learning notes $(date -u +%F)"
+            git push
+          fi
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-report
+          path: out/adi/learning-report.*
+          if-no-files-found: ignore

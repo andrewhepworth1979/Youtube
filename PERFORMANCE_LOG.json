@@ -1,0 +1,44 @@
+{
+  "schema": {
+    "row": {
+      "date": "YYYY-MM-DD",
+      "brief_id": "e.g. cctv-animation",
+      "service": "e.g. cctv",
+      "format": "film | talking-head | animation | long",
+      "title": "published title",
+      "hook": "first spoken line",
+      "thumb": "thumbnail text",
+      "hook_score": 0,
+      "title_score": 0,
+      "gate": "pass | fail",
+      "project": "studio project id",
+      "video_id": "YouTube id once uploaded",
+      "privacy": "private | unlisted | public",
+      "published_at": "ISO time or empty",
+      "check_48h": {"impressions": null, "ctr": null, "avg_view_pct": null, "views": null, "site_clicks": null},
+      "check_7d": {"impressions": null, "ctr": null, "avg_view_pct": null, "views": null, "site_clicks": null},
+      "notes": ""
+    }
+  },
+  "videos": [
+    {
+      "date": "2026-12-27",
+      "brief_id": "cctv-animation",
+      "service": "cctv",
+      "format": "animation",
+      "title": "Why 4K CCTV Sees Colour at Night",
+      "hook": "Why does your 4K CCTV lose colour at night? Here is how to keep it for £0 a month.",
+      "thumb": "PITCH DARK",
+      "hook_score": 70,
+      "title_score": 100,
+      "gate": "pass",
+      "project": "20261227-110233-fbea",
+      "video_id": "",
+      "privacy": "draft",
+      "published_at": "",
+      "check_48h": {"impressions": null, "ctr": null, "avg_view_pct": null, "views": null, "site_clicks": null},
+      "check_7d": {"impressions": null, "ctr": null, "avg_view_pct": null, "views": null, "site_clicks": null},
+      "notes": "Sample build. Not uploaded. Hook 70 (WORKABLE), one warning below STRONG 72."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+# Run the ADI brain 24/7 for free: Oracle Cloud + OpenClaw
+
+This folder holds the cloud setup. The brain's personality and rules live in the repo root:
+
+- `SOUL.md` — who the brain is, truth rules, safe volume limits, daily and weekly loop.
+- `MEMORY.md` — persistent memory. `./yt learn` adds evidence-based rules here.
+- `TOOLS.md` — every command the brain may run.
+- `channel/plan.json` — enforceable numbers (gate 55/72/70, approval, truth rules).
+
+OpenClaw runs the agent and gives you a chat dashboard on your phone. The OS cron runs the daily learning loop even when OpenClaw is idle. GitHub Actions (`.github/workflows/yt-brain.yml`) is a second, PC-free option that needs no server.
+
+## Cost and limits (honest notes)
+
+- Oracle Cloud **Always Free** includes Arm Ampere A1 capacity (up to 4 OCPUs and 24 GB RAM in total across Always Free resources). Free tier capacity is often full; if you see "Out of host capacity", try another availability domain or a later time. Oracle asks for a card to verify identity; Always Free resources are not charged, but do not upgrade to Pay As You Go by mistake.
+- OpenClaw is free and open source (MIT). It needs a model provider key (for example OpenRouter). Free models exist but are slower and rate-limited.
+- Google sign-in on a server: run `./yt connect --url-only` on the VM, open the printed link in your own browser, approve, then give the code to `./yt connect --manual` on the VM. Never send your Google password to anyone.
+- GitHub secrets: save keys in GitHub → repo → Settings → Secrets and variables → Actions (not in files). For the VM, keys go in `/opt/ytstack/.env` with `chmod 600 .env`.
+
+## Step 1 — Create the free VM (about 10 minutes, you do this)
+
+1. Sign in at https://cloud.oracle.com and open **Compute → Instances → Create instance**.
+2. Name: `adi-brain`. Image: **Ubuntu 24.04** (or 22.04).
+3. Shape: **Ampere → VM.Standard.A1.Flex**, 2 OCPUs and 12 GB RAM (or 4/24 if offered). This stays in Always Free.
+4. Networking: keep the default VCN. Do **not** open ports 80/443/18789 to the world.
+5. Add your SSH public key (or let Oracle generate a key pair and download the private key).
+6. Create. Note the public IP address. Connect: `ssh -i <key> ubuntu@<public-ip>`.
+
+If the shape is unavailable: try another Availability Domain or a different home region. A small x86 Micro VM (1 OCPU, 1 GB RAM) can run the cron loop, but OpenClaw is tight on 1 GB. Another option: run it on an old PC or Raspberry Pi at home and use GitHub Actions for the daily loop.
+
+## Step 2 — Install the stack on the VM
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git curl ffmpeg python3-venv python3-pip
+
+# Node 24 (OpenClaw needs Node 22+)
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt-get install -y nodejs
+
+# Get the repo
+sudo mkdir -p /opt && sudo chown "$USER" /opt
+git clone https://github.com/andrewhepworth1979/Youtube.git /opt/ytstack
+cd /opt/ytstack
+
+# Vendor repos, npm deps, Python studio, doctor
+bash tools/setup.sh
+```
+
+## Step 3 — Install OpenClaw and pair your phone
+
+```bash
+curl -fsSL https://openclaw.ai/install.sh | bash
+# or: npm install -g openclaw@latest --allow-scripts=openclaw
+
+openclaw --version
+openclaw onboard --install-daemon
+```
+
+`openclaw onboard` walks through choosing a model provider (put the key in when asked) and connecting a chat channel such as Telegram or WhatsApp. Then:
+
+```bash
+openclaw gateway status
+openclaw dashboard
+```
+
+Open the dashboard link it prints, or message the bot from your paired chat app. Do not expose the dashboard to the public internet.
+
+### Give OpenClaw the ADI brain
+
+Copy the workspace files into the workspace folder OpenClaw uses (the onboarding output names it; usually `~/.openclaw/workspace`):
+
+```bash
+W=~/.openclaw/workspace
+mkdir -p "$W"
+cp /opt/ytstack/SOUL.md /opt/ytstack/MEMORY.md /opt/ytstack/TOOLS.md "$W/"
+ln -sfn /opt/ytstack/channel "$W/channel"
+ln -sfn /opt/ytstack/skills "$W/skills"
+
+# Keep the two MEMORY files in step
+crontab -l 2>/dev/null > /tmp/oldcron || true
+cat >> /tmp/oldcron <<'EOF'
+*/5 * * * * cp /opt/ytstack/MEMORY.md ~/.openclaw/workspace/MEMORY.md 2>/dev/null
+EOF
+crontab /tmp/oldcron
+```
+
+Then message the bot: *"Read SOUL.md, MEMORY.md and TOOLS.md. Run the ADI daily loop from TOOLS.md and show me the next briefs."* OpenClaw's own scheduler can call the same loop, but the OS cron below is the reliable clock.
+
+## Step 4 — Keys on the VM
+
+```bash
+cd /opt/ytstack
+cat > .env <<'EOF'
+OPENROUTER_API_KEY=
+# Optional paid upgrades:
+# GEMINI_API_KEY=
+# ANTHROPIC_API_KEY=
+EOF
+chmod 600 .env
+```
+
+Google YouTube access (owner does the consent click):
+
+```bash
+cd /opt/ytstack
+./yt connect --url-only     # prints a Google link (needs YT_CLIENT_SECRET_JSON or Google OAuth client first)
+# approve in your own browser, copy the code
+./yt connect --manual "<code>"
+./yt doctor
+```
+
+Save a real data export for the learning loop (optional but this is where real learning comes from):
+
+```bash
+mkdir -p /opt/ytstack/data/retention /opt/ytstack/data/analytics
+# copy a YouTube Studio audience-retention CSV to data/retention/
+# copy an analytics JSON to data/analytics/
+./yt learn --days 7
+```
+
+## Step 5 — Start the daily clock
+
+```bash
+cd /opt/ytstack
+mkdir -p logs
+crontab openclaw/cron/yt-brain.cron
+crontab -l
+./yt learn --days 7          # test now
+./yt adi check               # briefs still pass
+./yt gate 20261227-110233-fbea
+```
+
+## What runs when
+
+| Time (UTC) | What | Where |
+| --- | --- | --- |
+| Daily 08:05 | `./yt learn --days 7` — reads exports, writes rules to `MEMORY.md` and `channel/lessons.md`, lists next briefs | VM cron, or GitHub Actions `yt-brain.yml` |
+| Monday 08:30 | Weekly review (`--weekly`) | VM cron / workflow |
+| Anytime | Chat with the brain, ask for a brief, shot list or build | OpenClaw dashboard / paired chat |
+| Owner decides | Public release of a gated video | `./yt approve` + `./yt upload`, or enable auto-public in `channel/plan.json` **and** set `YT_ALLOW_AUTO_PUBLIC=yes` |
+
+## Safe volume (not 60 uploads a day)
+
+The pasted prompt asked for up to 60 uploads a day. This setup does not do that, for three reasons:
+
+1. YouTube's inauthentic content policy (15 July 2025) bars mass-produced, repetitive content. A channel that posts 60 templated videos a day is a strike risk, not growth.
+2. API quota: 10,000 units a day, about 1,600 per upload; daily cap 100 uploads, and new channels are limited lower until phone and video verification unlock Advanced Features.
+3. ADI's edge is Gary's real work and honest prices. That cannot be mass-produced.
+
+Safe plan in `SOUL.md`: 1 Short a day and 2–3 long guides a week at the start, scaling to at most 3 Shorts + 1 long a day once the gate passes consistently and each video has an original angle. Public release stays under your control until you turn on auto-public.
+
+## If something breaks
+
+- `./yt doctor` shows what is missing.
+- Cron log: `tail -50 /opt/ytstack/logs/learn.log`.
+- OpenClaw: `openclaw gateway status`, then `openclaw dashboard`.
+- Never paste keys or tokens into chat. Use `.env` on the VM or GitHub Secrets.
