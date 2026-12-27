@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+client_secret*.json
+tokens.json
+data/secrets/
+
+# Dependencies and vendor clones (restored by tools/bootstrap-vendor.sh)
+node_modules/
+.venv/
+vendor/
+
+# Build output and local logs
+out/
+logs/
+.codex-home/
+*.log
