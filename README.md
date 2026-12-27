@@ -2,32 +2,53 @@
 
 This repo holds the brain for the ADI Communications YouTube channel (adicommunications.co.uk): CCTV, Starlink, alarms, aerials, cabling and home tech fitted across Yorkshire and the North of England.
 
-Read the brain in this order:
+## The team: coordinator + five workers
 
-1. **`SOUL.md`** — who the brain is: truth rules, safe daily volume and API quota limits, the daily diagnostic loop, the workflow for each slot, approval rules and hard stops.
-2. **`MEMORY.md`** — persistent memory. `./yt learn` appends evidence-based rules here from real retention and click-through data only.
-3. **`TOOLS.md`** — every command the brain may run.
-4. **`channel/plan.json`** — the enforceable numbers (hook 55+, strong 72+, title 70+, cadence, approval, truth rules).
-5. **`channel/lessons.md`** — weekly log. **`PERFORMANCE_LOG.json`** — one row per produced video.
-6. **`openclaw/README.md`** — how to run it 24/7 for free on an Oracle Cloud Always Free ARM VM with OpenClaw. `openclaw/cron/yt-brain.cron` is the daily clock.
-7. **`.github/workflows/yt-brain.yml`** — runs the learning loop in GitHub Actions every day at 08:05 UTC (00:05 Pacific), Monday weekly review, optional gated animation build, commits memory back.
+The brain is a coordinator that directs five workers with separate jobs. Rule files: `openclaw/agents/*.md`. Run all five locally with `./yt swarm run` (draft only, never uploads).
 
-## The loop
+| Worker | Job | Output |
+| --- | --- | --- |
+| @Coordinator | Plans the day, enforces quota and approval rules, reports to the owner | `out/swarm/<date>/report.md` |
+| @RetentionDoctor | Reads real retention and CTR data, writes binding rules | `RETENTION_RULES.md`, `MEMORY.md`, `channel/lessons.md` |
+| @GapHunter | Finds gaps from ADI briefs + real competitor/comment exports | `channel/TOPIC_QUEUE.json` |
+| @LongFormStudio | Writes long-guide packs from the queue | `out/swarm/<date>/long-*.md` |
+| @ShortsFactory | Writes Short packs; `--build` makes one animation Short and gates it | `out/swarm/<date>/short-*.md` |
+| @ChannelArchitect | Publish checklist, playlists, follow-up checks | `out/swarm/<date>/publish-checklist.md` |
 
-plan → brief → build → gate → publish (with permission) → measure → learn → plan
+Order: @RetentionDoctor and @GapHunter run in parallel, then @LongFormStudio and @ShortsFactory in parallel, then @ChannelArchitect. The coordinator reads the report and asks the owner for any yes.
 
-- `.github/workflows/yt-brain.yml` runs `./yt learn --days 7` (or `node bin/learn.mjs` here).
-- Put real exports in `data/retention/` (YouTube Studio retention CSV) and `data/analytics/` (JSON with `videos: [{title, ctr, avg_view_pct, views}]`).
-- Retention method follows the MIT-licensed `yt-retention` skill in `ahmedsakri/youtube-agent-pro`.
-- With no data, the brain says "no fresh data" and invents nothing. It lists the next unbuilt briefs and writes a report.
-- Auto-public is off. Public release needs the owner's yes unless both `channel/plan.json` → `approval.auto_public` is true and `YT_ALLOW_AUTO_PUBLIC=yes` is set.
+## Read next
 
-## Safe volume
+1. **`SOUL.md`** — truth rules, safe daily volume and API quota limits, daily loop, approval rules, hard stops.
+2. **`openclaw/agents/coordinator.md`** and the five worker role files in `openclaw/agents/`.
+3. **`MEMORY.md`** — persistent memory. `./yt learn` appends evidence-based rules from real data only.
+4. **`RETENTION_RULES.md`** — binding rules for every writer and editor, rebuilt by @RetentionDoctor.
+5. **`TOOLS.md`** — commands and the 56 MCP tools.
+6. **`channel/plan.json`** — enforceable numbers (hook 55+, strong 72+, title 70+, approval, truth rules).
+7. **`openclaw/README.md`** — run it 24/7 free on an Oracle Cloud Always Free ARM VM with OpenClaw.
+8. **`.github/workflows/yt-brain.yml`** — daily cloud run at 08:05 UTC (00:05 Pacific) with no server.
 
-This does not run 60 uploads a day. YouTube's inauthentic content policy (15 July 2025) bars mass-produced, repetitive content; API quota is 10,000 units a day (~1,600 per upload) and new channels have lower daily caps until Advanced Features are unlocked. `SOUL.md` starts at 1 Short a day plus 2–3 long guides a week and caps at 5 uploads a day without written owner approval. Every piece must pass the quality gate and carry an original, specific ADI angle.
+## Real data only
+
+- @GapHunter reads `data/competitors.json` and `data/comments.json` if present. Items need a proof link. Only 3x outliers from the last 14 days are kept. With no files it says so and queues the ADI briefs in calendar order. Never invents data.
+- @RetentionDoctor runs `./yt learn` on YouTube Studio retention CSV files and/or analytics JSON. With no export it adds no rule.
+- Auto-public is off. Public release needs the owner's yes unless both `channel/plan.json` → `approval.auto_public` is true and `YT_ALLOW_AUTO_PUBLIC=yes` is set. Comments, email and channel changes always need a specific yes.
+
+## Safe volume (not 60 uploads a day)
+
+YouTube's inauthentic content policy (15 July 2025) bars mass-produced, repetitive content. API quota is 10,000 units a day (~1,600 per upload) and new channels have lower daily caps until Advanced Features are unlocked. The plan: 1 Short a day plus 2–3 long guides a week at the start, scaling to at most 3 Shorts + 1 long a day with owner approval. Never more than 5 uploads a day without written owner approval.
+
+## Other tools from the cloned GitHub repos
+
+- Research skills (`vendor/brain/youtube-research-skills`, MIT): outlier detection, comment mining, title formulas. Need TubeLab for live data.
+- `youtube-agent-pro` (MIT): 24 skills and 5 subagent roles; `yt-retention` is ported into `./yt learn`.
+- `ytstudio` CLI (`vendor/brain/ytstudio-cli`, MIT): bulk metadata edits, playlists, comment moderation. Preview first; `--execute` only with the owner's yes.
+- `youtube-channel-manager` (MIT): optional Docker dashboard. Not installed.
+- `rafaelgreca/multiagent-youtube` (MIT): LangGraph Shorts pipeline; needs paid keys, reference only.
+- Agent hosts: Hive (Apache 2.0), Ruflo, OpenFuse (CopilotKit's OpenMuse, renamed 13 Nov 2026, MIT, needs CopilotKit key), diggerhq/openmuse (OpenComputer, paid). Optional; not needed for this setup.
 
 ## Repo status
 
-This repo currently carries the brain pack (rules, memory, learning loop, cloud setup, workflow). The full ADI production engine — `bin/yt.mjs`, `bin/adi.mjs`, `bin/gate.mjs`, `channel/adi-services.json`, `tools/adi_frames.py`, `tools/adi_make.py`, the studio and the skill library — lives in the project workspace and is pushed with git once a fine-grained token is saved as the `GITHUB_TOKEN` project secret. `tools/bootstrap-vendor.sh` clones the upstream repos the engine needs at pinned commits.
+This repo carries the brain pack: rules, memory, swarm engine, cloud setup and workflow. The full ADI production engine — `bin/yt.mjs`, `bin/adi.mjs`, `bin/gate.mjs`, `channel/adi-services.json`, `tools/adi_frames.py`, `tools/adi_make.py`, the studio and the skill library — lives in the project workspace. It is pushed with git once a fine-grained token is saved as the `GITHUB_TOKEN` project secret. `tools/bootstrap-vendor.sh` clones the upstream repos at pinned commits.
 
-Borrowed skills (read-only, MIT) sit in the workspace at `vendor/brain/`: `youtube-agent-pro` (yt-retention, yt-analytics, yt-audit), `youtube-research-skills`, `ytstudio-cli`, `openclaw-youtube-pipeline`, `youtube-channel-manager`. `khaoss85/youtube-autopilot` was studied for ideas only; it has no licence file, so no code was copied.
+`khaoss85/youtube-autopilot` was studied for ideas only; it has no licence file, so no code was copied.
