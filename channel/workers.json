@@ -1,0 +1,38 @@
+{
+  "updated": "2026-12-27",
+  "brand": "ADI Communications Media Studio",
+  "note": "Registry of the merged open-source stack. A repo being cloned does not mean it is wired or tested. Keys are never stored here.",
+  "core": {
+    "name": "youtube-automation-agent",
+    "repo": "https://github.com/darkzOGx/youtube-automation-agent",
+    "pin": "81e0d5474d734f2fca85d297756c4b9db259d3a7",
+    "path": "vendor/aya",
+    "license": "MIT",
+    "role": "Core studio: dashboard, CLI, MCP server, script -> narration -> video -> SEO, review and schedule.",
+    "status": "installed and used by ./yt"
+  },
+  "workers": [
+    {"id": "rea-video", "repo": "https://github.com/JuneYaooo/rea-video", "pin": "00bd88621d248bbef7660c76bf4b9f902ab3140e", "path": "vendor/workers/rea-video", "license": "Apache-2.0", "role": "Reverse-engineer a video shot by shot into VIDEO.md: cuts, pacing, captions, and whether each shot is filmed, AI or code.", "status": "cloned; not installed or tested", "needs": "Python, FFmpeg, a vision model key for full analysis", "use": "Input is a competitor video we have the right to study. Output is a pacing blueprint only. Never copy their footage, script or branding."},
+    {"id": "MoneyPrinterTurbo", "repo": "https://github.com/harry0703/MoneyPrinterTurbo", "pin": "98991622a1cc6d4d8c9edeeee20549311016386e", "path": "vendor/workers/MoneyPrinterTurbo", "license": "MIT", "role": "Faceless Shorts renderer: script, stock footage, voiceover, subtitles, 9:16 or 16:9 MP4.", "status": "cloned; not installed or tested", "needs": "Python, FFmpeg; stock or AI media keys optional", "use": "Second Shorts engine. Prefer real ADI photos and clips over generic stock. Label AI-made explainers."},
+    {"id": "openshorts", "repo": "https://github.com/mutonby/openshorts", "pin": "e91d0fb35ecc34b8e7155b947c0c00d2618370eb", "path": "vendor/workers/openshorts", "license": "MIT", "role": "Cut a long video into vertical Shorts with moment detection, face tracking and captions. Has an MCP server.", "status": "cloned; not installed or tested", "needs": "Docker or Python; GPU optional", "use": "Only clip ADI's own long videos (real job film or gated guides), not other channels' videos."},
+    {"id": "VideoLingo", "repo": "https://github.com/Huanshere/VideoLingo", "pin": "7b0b03476163ca514d534aa3ee30c69bf44268a4", "path": "vendor/workers/VideoLingo", "license": "Apache-2.0", "role": "Translate, align and dub subtitles for other languages.", "status": "cloned; not installed or tested", "needs": "Python, FFmpeg; speech and translation model keys optional", "use": "Later: Polish and German versions of satellite and Starlink guides. Review translations before release."}
+  ],
+  "skills": [
+    {"id": "youtube-agent-skill", "repo": "https://github.com/Jakeschincariol/youtube-agent-skill", "pin": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6", "path": "vendor/retention", "license": "MIT", "role": "Eleven skills: 21 hook formulas, hook scoring, title/thumbnail pairing lint, retention reader, Shorts cutter, virality checks.", "status": "installed; retention rules already ported into ./yt learn"},
+    {"id": "youtube-research-skills", "repo": "https://github.com/TubeLabHQ/youtube-research-skills", "pin": "9573e36cdaa06bb0cf9c2a53aa473d214f992c8f", "path": "vendor/brain/youtube-research-skills", "license": "MIT", "role": "Outlier videos, niche finding, competitor research, comment mining, title formulas, thumbnail concepts.", "status": "installed; live data needs a TubeLab MCP account, so @GapHunter uses local data files instead"},
+    {"id": "claude-youtube", "repo": "https://github.com/AgriciDaniel/claude-youtube", "pin": "6b4b9d94c3b2c0f07058610a7d241fb2cea53c1e", "path": "vendor/skills/claude-youtube", "license": "see repo LICENSE", "role": "Orchestrator with sub-skills: audit, SEO, hook, thumbnail, monetize, competitor; scripts for YouTube Data and Analytics APIs.", "status": "cloned; not installed or tested"},
+    {"id": "youtube-seo-skills", "repo": "https://github.com/deeployCO/youtube-seo-skills", "pin": "779b0f130ad18c645730701d7884ef4ed0ec0d73", "path": "vendor/skills/youtube-seo-skills", "license": "MIT", "role": "Channel audit, video optimisation, keywords, thumbnails, competitor intelligence.", "status": "cloned; not installed or tested"},
+    {"id": "youtube-data-skills", "repo": "https://github.com/nikhilbhansali/youtube-data-skills", "pin": "efd8a46da51bf7929b81569db414b91356457e2d", "path": "vendor/skills/youtube-data-skills", "license": "MIT", "role": "Topic research, comment mining, title optimisation, trend scan, channel insights (OAuth), metadata updater (write-capable).", "status": "cloned; not installed or tested", "use": "Metadata updater needs owner approval for each change. Read-only insights first."},
+    {"id": "claude-video", "repo": "https://github.com/bradautomates/claude-video", "pin": "03ceb42f7fa2c4439aca01752118044baabffb8f", "path": "vendor/skills/claude-video", "license": "MIT", "role": "/watch: download, extract timestamped frames and a transcript so an AI can inspect a video.", "status": "cloned; not installed or tested", "use": "Run as a post-render quality check on our own videos before upload."},
+    {"id": "Outlyr", "repo": "https://github.com/aixisstudio/Outlyr", "pin": "16139f8592864850d014e13c0ad9c864cdea4246", "path": "vendor/skills/Outlyr", "license": "MIT", "role": "Outlier finder: ranks public videos by how far they beat their own channel's normal views.", "status": "cloned; not installed or tested", "needs": "YouTube Data API key for live scans; demo mode needs no key"},
+    {"id": "topic-radar", "repo": "https://github.com/parths301/topic-radar", "pin": "7f46ec4db4d5ab94fa4cf74af29bcbe539dded3a", "path": "vendor/skills/topic-radar", "license": "see repo LICENSE", "role": "Free command-line topic research and outlier finder; Claude Code skill included.", "status": "cloned; not installed or tested"},
+    {"id": "youtube-marketing-skills", "repo": "https://github.com/adityaarsharma/youtube-marketing-skills", "pin": "ccf3985b05f5a5b48c1c593658501bce88ed4aa4", "path": "vendor/marketing", "license": "MIT", "role": "Channel MCP tools: metadata, playlists, comments.", "status": "installed; write actions need owner approval"}
+  ],
+  "rules": [
+    "No upload, public publish, comment, email or channel change without the owner's explicit yes for that action.",
+    "Auto-public needs both approval.auto_public true in channel/plan.json and YT_ALLOW_AUTO_PUBLIC=yes.",
+    "Every video passes ./yt gate before it goes forward.",
+    "Study a competitor's structure only. Never reuse their footage, audio, script or branding.",
+    "Keys live in .env or project secrets only. Never in files, chat or commits."
+  ]
+}
