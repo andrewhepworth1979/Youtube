@@ -39,6 +39,25 @@
       "check_48h": {"impressions": null, "ctr": null, "avg_view_pct": null, "views": null, "site_clicks": null},
       "check_7d": {"impressions": null, "ctr": null, "avg_view_pct": null, "views": null, "site_clicks": null},
       "notes": "Sample build. Not uploaded. Hook 70 (WORKABLE), one warning below STRONG 72."
+    },
+    {
+      "date": "2026-12-27",
+      "brief_id": "ajax-alarm-animation",
+      "service": "ajax-alarm",
+      "format": "animation",
+      "title": "What Ajax MotionCam Sees in 0.15 Seconds",
+      "hook": "Why does your alarm go off at 2am? Here is how Ajax shows you a photo in 0.15 seconds before you get up.",
+      "thumb": "2AM PHOTO",
+      "hook_score": 73,
+      "title_score": 100,
+      "gate": "pass",
+      "project": "20261227-112548-20da",
+      "video_id": "",
+      "privacy": "draft",
+      "published_at": "",
+      "check_48h": {"impressions": null, "ctr": null, "avg_view_pct": null, "views": null, "site_clicks": null},
+      "check_7d": {"impressions": null, "ctr": null, "avg_view_pct": null, "views": null, "site_clicks": null},
+      "notes": "Built 27 Dec 2026. 31.3s, 1080x1920, 4.6 MB. Gate PASS, 0 warnings. Not uploaded."
     }
   ]
 }
