@@ -2,7 +2,25 @@
 
 The brain, the five workers, the ADI content engine and the 13-service data are built and tested locally. This page lists the few things only you can do (accounts, keys, approvals) and the exact order to do them.
 
-## 1. Security first (2 minutes)
+## 1. Security first (do this now)
+
+You pasted live keys in chat on 27 Dec 2026 (two GitHub tokens, OpenAI, Anthropic, Gemini, OpenRouter/Kimi, Dropbox, xAI, Cohere, EdenAI, HuggingFace, WordPress, ProtonVPN and others). Treat every one of them as public. This project did not use or save any of them. Revoke each one at its own dashboard, then make a new one only if you need it. New keys go in Freebuff project secrets or `.env` only.
+
+- [ ] GitHub: https://github.com/settings/tokens → delete both pasted tokens.
+- [ ] OpenAI: https://platform.openai.com/api-keys → revoke.
+- [ ] Anthropic: https://console.anthropic.com/settings/keys → revoke.
+- [ ] Google Gemini: https://aistudio.google.com/app/apikey → delete.
+- [ ] OpenRouter: https://openrouter.ai/settings/keys → delete. Kimi key begins `sk-or-`, so it is an OpenRouter key too.
+- [ ] Dropbox: https://www.dropbox.com/developers/apps → delete the app or regenerate its secret and tokens.
+- [ ] xAI: https://console.x.ai → delete the key.
+- [ ] Cohere: https://dashboard.cohere.com/api-keys → revoke.
+- [ ] EdenAI: https://app.edenai.run → revoke the API token.
+- [ ] HuggingFace: https://huggingface.co/settings/tokens → revoke.
+- [ ] WordPress: https://digitalaerialinstallers.co.uk/wp-admin → revoke the theme builder key.
+- [ ] ProtonVPN: change the account password.
+- [ ] If any key was used for billing, check the bill for charges you do not know.
+
+Do not reuse the pasted `.env` text. It has duplicate Dropbox lines and a broken key name (`OPENROUTER API:`). Copy `.env.example` instead and fill in new keys only.
 
 - [ ] Revoke the GitHub token you pasted in chat: https://github.com/settings/tokens → delete it.
 - [ ] Make a new **fine-grained** token: Repository access = **only** `andrewhepworth1979/Youtube`; Permissions → Contents = **Read and write**.
