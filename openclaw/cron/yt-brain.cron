@@ -1,16 +1,16 @@
 # ADI Communications brain — crontab for the always-on Linux VM.
 # Install:  crontab openclaw/cron/yt-brain.cron   (edit /opt/ytstack to your folder first)
 # Check:    crontab -l
-# Logs:     tail -f /opt/ytstack/logs/learn.log
+# Logs:     tail -f /opt/ytstack/logs/swarm.log
 
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
-# Daily diagnostic at 08:05 UTC (00:05 Pacific). Adds rules only from real exports in data/.
-5 8 * * * cd /opt/ytstack && mkdir -p logs && ./yt learn --days 7 >> logs/learn.log 2>&1
+# Daily 08:05 UTC (00:05 Pacific): coordinator + 5 workers (rules, queue, packs, checklist). Draft only.
+5 8 * * * cd /opt/ytstack && mkdir -p logs && ./yt swarm run >> logs/swarm.log 2>&1
 
-# Monday weekly review at 08:30 UTC.
-30 8 * * 1 cd /opt/ytstack && ./yt learn --days 7 --weekly >> logs/learn.log 2>&1
+# Monday 08:30 UTC: weekly review run.
+30 8 * * 1 cd /opt/ytstack && ./yt swarm run --weekly >> logs/swarm.log 2>&1
 
-# Optional: build the scheduled animation Short and gate it (never uploads). Uncomment once .venv works.
-# 0 9 * * 3 cd /opt/ytstack && ID=$(./yt adi calendar --weeks 1 --json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d);const s=j.find(x=>x.format==='animation');console.log(s?s.id:'')})") && [ -n "$ID" ] && ./yt adi make "$ID" >> logs/build.log 2>&1
+# Optional: build one animation Short from the queue and gate it (never uploads). Uncomment once .venv works.
+# 0 9 * * 3 cd /opt/ytstack && ./yt swarm run --shorts 1 --build >> logs/build.log 2>&1

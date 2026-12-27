@@ -7,6 +7,7 @@ name: ADI brain (daily learning loop)
 # Add exports before the run if you want learning from real numbers:
 #   data/retention/<name>.csv  (YouTube Studio audience retention export)
 #   data/analytics/<name>.json (optional: { "videos": [ { "title", "ctr", "avg_view_pct", "views" } ] })
+#   data/competitors.json and data/comments.json for @GapHunter (see openclaw/agents/gaphunter.md)
 # Learning never invents numbers. With no exports it still lists the next unbuilt briefs.
 
 on:
@@ -56,14 +57,17 @@ jobs:
           set -e
           FLAG=""
           if [ "$(date -u +%u)" = "1" ]; then FLAG="--weekly"; fi
-          if [ -x ./yt ] && [ -f bin/adi.mjs ]; then
+          if [ -x ./yt ] && [ -f bin/adi.mjs ] && [ -f bin/swarm.mjs ]; then
+            ./yt swarm run $FLAG
+          elif [ -x ./yt ] && [ -f bin/adi.mjs ]; then
             ./yt learn --days 7 $FLAG
           else
             echo "ADI engine files are not in this repo yet; running the brain core only."
             node bin/learn.mjs --days 7 $FLAG
           fi
           echo "--- report ---"
-          cat out/adi/learning-report.md
+          cat out/swarm/latest-report.md 2>/dev/null || true
+          cat out/adi/learning-report.md 2>/dev/null || true
 
       - name: Optional build (animation Short, gated, never uploaded)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'learn+build' }}
@@ -89,7 +93,7 @@ jobs:
           set -e
           git config user.name "ADI brain"
           git config user.email "actions@users.noreply.github.com"
-          for f in MEMORY.md channel/lessons.md PERFORMANCE_LOG.json out/adi/learning-report.md out/adi/learning-report.json; do
+          for f in MEMORY.md RETENTION_RULES.md channel/lessons.md channel/TOPIC_QUEUE.json PERFORMANCE_LOG.json out/adi/learning-report.md out/adi/learning-report.json out/swarm/latest-report.md; do
             [ -f "$f" ] && git add -f "$f"
           done
           if git diff --cached --quiet; then
@@ -103,5 +107,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: learning-report
-          path: out/adi/learning-report.*
+          path: |
+            out/adi/learning-report.*
+            out/swarm/latest-report.md
           if-no-files-found: ignore

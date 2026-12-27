@@ -84,7 +84,18 @@ EOF
 crontab /tmp/oldcron
 ```
 
-Then message the bot: *"Read SOUL.md, MEMORY.md and TOOLS.md. Run the ADI daily loop from TOOLS.md and show me the next briefs."* OpenClaw's own scheduler can call the same loop, but the OS cron below is the reliable clock.
+Then message the bot: *"Read SOUL.md, MEMORY.md, TOOLS.md and openclaw/agents/coordinator.md. Run the ADI daily loop and show me the report."*
+
+### The coordinator and five workers
+
+The brain is a coordinator plus five workers. Their role files are in `openclaw/agents/`: `coordinator.md`, `gaphunter.md`, `retentiondoctor.md`, `longformstudio.md`, `shortsfactory.md`, `channelarchitect.md`.
+
+Two ways to run it:
+
+1. **One command (works everywhere):** `./yt swarm run` runs all five roles as real local jobs in stages: @RetentionDoctor and @GapHunter in parallel, then @LongFormStudio and @ShortsFactory in parallel, then @ChannelArchitect. It writes `RETENTION_RULES.md`, `channel/TOPIC_QUEUE.json`, packs and a checklist under `out/swarm/<date>/`. Nothing is uploaded or posted.
+2. **Separate OpenClaw agents:** in OpenClaw, create one agent per role (the Agents page or config), and set each agent's instructions to the text of its file in `/opt/ytstack/openclaw/agents/`. Keep the coordinator as your main chat agent. Tell it to spawn at most 5 workers at once on the free VM. Each worker gets one job and reports back; the coordinator checks the report and asks you before anything public.
+
+OpenClaw's own scheduler can call the same loop, but the OS cron below is the reliable clock.
 
 ## Step 4 — Keys on the VM
 
@@ -134,10 +145,19 @@ crontab -l
 
 | Time (UTC) | What | Where |
 | --- | --- | --- |
-| Daily 08:05 | `./yt learn --days 7` — reads exports, writes rules to `MEMORY.md` and `channel/lessons.md`, lists next briefs | VM cron, or GitHub Actions `yt-brain.yml` |
-| Monday 08:30 | Weekly review (`--weekly`) | VM cron / workflow |
+| Daily 08:05 | `./yt swarm run` — @RetentionDoctor + @GapHunter, then @LongFormStudio + @ShortsFactory, then @ChannelArchitect. Writes rules, topic queue, packs and checklist | VM cron, or GitHub Actions `yt-brain.yml` |
+| Monday 08:30 | Weekly review (`./yt swarm run --weekly`) | VM cron / workflow |
 | Anytime | Chat with the brain, ask for a brief, shot list or build | OpenClaw dashboard / paired chat |
 | Owner decides | Public release of a gated video | `./yt approve` + `./yt upload`, or enable auto-public in `channel/plan.json` **and** set `YT_ALLOW_AUTO_PUBLIC=yes` |
+
+## Other tools from the cloned GitHub repos
+
+- **Research skills** (`vendor/brain/youtube-research-skills`, MIT): outlier detection, comment mining, title formulas. They need a TubeLab MCP account for live data. Without it, collect real items with `yt_find_viral_outliers` or the YouTube channel tools, then save `data/competitors.json` and `data/comments.json` for @GapHunter.
+- **youtube-agent-pro** (`vendor/brain/youtube-agent-pro`, MIT): 24 creator skills and 5 subagent roles (analyst, editor, packager, producer, strategist); `yt-retention` is already ported into `./yt learn`.
+- **ytstudio CLI** (`vendor/brain/ytstudio-cli`, MIT): bulk metadata edits, playlists, comment moderation and analytics from the terminal. Preview commands first; add `--execute` only with the owner's yes.
+- **youtube-channel-manager** (`vendor/brain/youtube-channel-manager`, MIT): optional Docker dashboard with a 365-day cadence heatmap. Not installed.
+- **rafaelgreca/multiagent-youtube** (MIT): LangGraph Shorts pipeline with ElevenLabs and OpenAI. Reference only; it needs paid keys, so it is not used.
+- **Agent hosts** (all optional): Hive (Apache 2.0) and Ruflo run parallel worker swarms. CopilotKit's OpenMuse is now **OpenFuse** (renamed 13 Nov 2026, MIT) and needs a CopilotKit Intelligence key. diggerhq/openmuse runs on OpenComputer, which is a paid service. None is needed for this setup: the five roles here run with `./yt swarm run` on the free VM or GitHub Actions.
 
 ## Safe volume (not 60 uploads a day)
 
@@ -152,6 +172,6 @@ Safe plan in `SOUL.md`: 1 Short a day and 2–3 long guides a week at the start,
 ## If something breaks
 
 - `./yt doctor` shows what is missing.
-- Cron log: `tail -50 /opt/ytstack/logs/learn.log`.
+- Cron log: `tail -50 /opt/ytstack/logs/swarm.log`.
 - OpenClaw: `openclaw gateway status`, then `openclaw dashboard`.
 - Never paste keys or tokens into chat. Use `.env` on the VM or GitHub Secrets.
