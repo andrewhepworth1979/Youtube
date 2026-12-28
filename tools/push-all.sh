@@ -26,7 +26,7 @@ DRY=0
 ITEMS=(README.md SOUL.md MEMORY.md TOOLS.md AGENTS.md CLAUDE.md STRATEGY.md GO-LIVE.md
        PERFORMANCE_LOG.json RETENTION_RULES.md .gitignore .env.example
        package.json package-lock.json yt
-       bin channel docs tools mcp codex skills ui openclaw .github)
+       bin channel docs tools tools/build-app.sh desktop mcp codex skills ui openclaw .github)
 PRESENT=()
 for item in "${ITEMS[@]}"; do
   [ -e "$ROOT/$item" ] && PRESENT+=("$item")
@@ -107,7 +107,7 @@ if [ -n "$BAD" ]; then
   exit 1
 fi
 if git diff --cached | grep -Eq 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-api03-|sk-proj-|AIzaSy[A-Za-z0-9_-]{30,}|hf_[A-Za-z0-9]{20,}|xai-[A-Za-z0-9]{30,}'; then
-  echo "STOP: a token or key pattern was found in the staged diff. Remove it before pushing." >&2
+  echo "STOP: a GitHub token pattern was found in the staged diff. Remove it before pushing." >&2
   exit 1
 fi
 
