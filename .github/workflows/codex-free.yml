@@ -1,0 +1,67 @@
+name: Codex free task
+
+# Free scheduled run on GitHub Actions (2,000 minutes/month on private repos,
+# free on public repos; each job max 6 hours).
+# Needs one repository secret: OPENROUTER_API_KEY
+# Optional repository variable: YT_CODEX_MODEL (default z-ai/glm-5.3:free)
+# No Google tokens are used here, so this job can research and build videos
+# but cannot upload, publish, send email or touch Google Workspace.
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Task for Codex"
+        required: false
+        default: 'Read STRATEGY.md, channel/plan.json, channel/adi-services.json and skills/channel-operator/SKILL.md. Follow the ADI Communications daily loop. Run ./yt adi calendar --weeks 1 and pick the next due brief for a service not used this week. If it is an animation brief, build it with ./yt adi make <id>, then run ./yt gate <project> and fix blockers. If it is film, talking-head or long, write the production pack (hook, title, thumb, shots or outline, target page, keywords) to out/daily-plan.md. Do not use ./yt today. Do not upload, publish or send anything.'
+  schedule:
+    - cron: "0 8 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codex-free
+  cancel-in-progress: false
+
+jobs:
+  codex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-venv
+
+      - name: Install ytstack
+        run: bash tools/setup.sh
+
+      - name: Run Codex through OpenRouter
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YT_CODEX_MODEL: ${{ vars.YT_CODEX_MODEL || 'z-ai/glm-5.3:free' }}
+          TASK: ${{ inputs.prompt || 'Read STRATEGY.md, channel/plan.json, channel/adi-services.json and skills/channel-operator/SKILL.md. Follow the ADI Communications daily loop. Run ./yt adi calendar --weeks 1 and pick the next due brief for a service not used this week. If it is an animation brief, build it with ./yt adi make <id>, then run ./yt gate <project> and fix blockers. If it is film, talking-head or long, write the production pack (hook, title, thumb, shots or outline, target page, keywords) to out/daily-plan.md. Do not use ./yt today. Do not upload, publish or send anything.' }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::Add the OPENROUTER_API_KEY repository secret first (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          mkdir -p out
+          ./yt codex exec --sandbox workspace-write -c 'approval_policy="never"' "$TASK"
+
+      - name: Save results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-results
+          path: |
+            out/
+            vendor/studio/projects/*/render/*.mp4
+            vendor/studio/projects/*/thumbnail/*
+          if-no-files-found: ignore
