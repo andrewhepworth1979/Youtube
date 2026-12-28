@@ -7,7 +7,6 @@ name: ADI brain (daily learning loop)
 # Add exports before the run if you want learning from real numbers:
 #   data/retention/<name>.csv  (YouTube Studio audience retention export)
 #   data/analytics/<name>.json (optional: { "videos": [ { "title", "ctr", "avg_view_pct", "views" } ] })
-#   data/competitors.json and data/comments.json for @GapHunter (see openclaw/agents/gaphunter.md)
 # Learning never invents numbers. With no exports it still lists the next unbuilt briefs.
 
 on:
@@ -44,7 +43,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-          cache: npm
+          # No npm cache: the repo ships no package-lock.json, so cache: npm fails the job.
 
       - name: Vendor repos (retention scorers for ./yt adi; studio only for builds)
         run: |
