@@ -14,6 +14,13 @@ one command (`./yt`) and one MCP server (`ytstack`, 56 tools).
    vendored code under `vendor/` unless the user asks.
 5. Every build must pass `./yt gate <project>` before the user approves or
    uploads it. Fix blockers first, then ask the user to watch it.
+6. Every ADI Studio app release must be on GitHub Releases with
+   `ADI-Studio-win64.zip` attached, so the owner or anyone can download it.
+   A change to `desktop/APP_VERSION` or a `v*` tag runs
+   `.github/workflows/release-app.yml`, which builds the zip and publishes the
+   release. If you publish without the workflow, use the
+   GitHub release tools or `GITHUB_TOKEN` to attach the zip yourself. Never
+   call a build a release until the zip is on the Releases page.
 
 ## Guardrails
 

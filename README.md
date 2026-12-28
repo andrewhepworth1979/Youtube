@@ -10,12 +10,27 @@ The brain is a coordinator that directs five workers with separate jobs. Rule fi
 | --- | --- | --- |
 | @Coordinator | Plans the day, enforces quota and approval rules, reports to the owner | `out/swarm/<date>/report.md` |
 | @RetentionDoctor | Reads real retention and CTR data, writes binding rules | `RETENTION_RULES.md`, `MEMORY.md`, `channel/lessons.md` |
-| @GapHunter | Finds gaps from ADI briefs, real competitor/comment exports and verified tech-watch items | `channel/TOPIC_QUEUE.json` |
+| @GapHunter | Finds gaps from ADI briefs + real competitor/comment exports | `channel/TOPIC_QUEUE.json` |
 | @LongFormStudio | Writes long-guide packs from the queue | `out/swarm/<date>/long-*.md` |
 | @ShortsFactory | Writes Short packs; `--build` makes one animation Short and gates it | `out/swarm/<date>/short-*.md` |
 | @ChannelArchitect | Publish checklist, playlists, follow-up checks | `out/swarm/<date>/publish-checklist.md` |
 
 Order: @RetentionDoctor and @GapHunter run in parallel, then @LongFormStudio and @ShortsFactory in parallel, then @ChannelArchitect. The coordinator reads the report and asks the owner for any yes.
+
+## Download ADI Studio (Windows)
+
+Get the latest app at https://github.com/andrewhepworth1979/Youtube/releases. Unzip it, run `ADI Studio.exe`, or `Start ADI Studio.bat` if Windows blocks the exe. New versions are published on the same page.
+
+## Read next
+
+1. **`SOUL.md`** — truth rules, safe daily volume and API quota limits, daily loop, approval rules, hard stops.
+2. **`openclaw/agents/coordinator.md`** and the five worker role files in `openclaw/agents/`.
+3. **`MEMORY.md`** — persistent memory. `./yt learn` appends evidence-based rules from real data only.
+4. **`RETENTION_RULES.md`** — binding rules for every writer and editor, rebuilt by @RetentionDoctor.
+5. **`TOOLS.md`** — commands and the 56 MCP tools.
+6. **`channel/plan.json`** — enforceable numbers (hook 55+, strong 72+, title 70+, approval, truth rules).
+7. **`openclaw/README.md`** — run it 24/7 free on an Oracle Cloud Always Free ARM VM with OpenClaw.
+8. **`.github/workflows/yt-brain.yml`** — daily cloud run at 08:05 UTC (00:05 Pacific) with no server.
 
 ## Coverage: service area, all UK counties, worldwide
 
@@ -42,7 +57,7 @@ YouTube's inauthentic content policy (15 July 2025) bars mass-produced, repetiti
 - `ytstudio` CLI (`vendor/brain/ytstudio-cli`, MIT): bulk metadata edits, playlists, comment moderation. Preview first; `--execute` only with the owner's yes.
 - `youtube-channel-manager` (MIT): optional Docker dashboard. Not installed.
 - `rafaelgreca/multiagent-youtube` (MIT): LangGraph Shorts pipeline; needs paid keys, reference only.
-- Agent hosts: Hive (Apache 2.0), Ruflo, OpenFuse (CopilotKit's OpenMuse, renamed 13 Nov 2026, MIT, needs CopilotKit key), diggerhq/openmuse (OpenComputer, paid). Optional; not needed for this setup.
+- Agent hosts: Hive (Apache 2.0), Ruflo, OpenFuse (CopilotKit's OpenMuse, renamed 13 Nov 2026, MIT, needs a CopilotKit key), diggerhq/openmuse (OpenComputer, paid). Optional; not needed for this setup.
 
 ## Repo status
 
