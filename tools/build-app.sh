@@ -43,7 +43,9 @@ curl -fsSL -o "$WINTMP/node.zip" "https://nodejs.org/dist/$NODE_VER/node-$NODE_V
 unzip -q -j "$WINTMP/node.zip" "node-$NODE_VER-win-x64/node.exe" -d "$OUT/runtime"
 
 echo "==> Build launcher exe (Windows x64)"
-npx --yes @yao-pkg/pkg@6.27.0 --target node22-win-x64 --output "$OUT/ADI Studio.exe" desktop/launcher.js >/dev/null
+# --no-bytecode: pkg bytecode built on Linux is rejected by V8 on Windows, so the
+# launcher must be packed as plain source with --public-packages "*" --public.
+npx --yes @yao-pkg/pkg@6.27.0 --target node22-win-x64 --no-bytecode --public-packages "*" --public --output "$OUT/ADI Studio.exe" desktop/launcher.js >/dev/null
 # Fallback launcher (no packed exe): runs launcher.js with the bundled node.exe.
 cp desktop/launcher.js "$OUT/launcher.js"
 cp desktop/start-adi-studio.bat "$OUT/Start ADI Studio.bat"
@@ -61,6 +63,7 @@ If "ADI Studio.exe" does nothing:
 - Windows may block the .exe because it is unsigned (SmartScreen or antivirus).
   Click "More info" then "Run anyway", or check Windows Security > Virus & threat
   protection > Protection history and allow the file or folder.
+- A log file named ADI-Studio.log is saved next to ADI Studio.exe. Read it for errors.
 
 Notes
 - The studio runs on your PC only (127.0.0.1). It is not open to the internet.
