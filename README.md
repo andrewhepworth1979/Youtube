@@ -61,6 +61,16 @@ YouTube's inauthentic content policy (15 July 2025) bars mass-produced, repetiti
 
 ## Repo status
 
-This repo carries the brain pack: rules, memory, swarm engine, cloud setup and workflow. The full ADI production engine — `bin/yt.mjs`, `bin/adi.mjs`, `bin/gate.mjs`, `channel/adi-services.json`, `tools/adi_frames.py`, `tools/adi_make.py`, the studio and the skill library — lives in the project workspace. It is pushed with git once a fine-grained token is saved as the `GITHUB_TOKEN` project secret. `tools/bootstrap-vendor.sh` clones the upstream repos at pinned commits.
+This repo carries the brain pack and the ADI production engine: rules, memory, `bin/yt.mjs` and the other `bin/` tools, the `channel/` data, the skill library in `skills/`, the panel in `ui/`, the MCP server in `mcp/`, `codex/`, `tools/`, the Windows app launcher in `desktop/`, the rebrand patch in `patches/` and the workflows in `.github/workflows/`.
 
-`khaoss85/youtube-autopilot` was studied for ideas only; it has no licence file, so no code was copied.
+Fresh clone setup:
+
+```bash
+git clone https://github.com/andrewhepworth1979/Youtube.git
+cd Youtube
+bash tools/bootstrap-vendor.sh   # clones vendor/ repos and applies the ADI Studio rebrand patch
+npm install
+./yt help
+```
+
+`vendor/` is not stored in the repo; `tools/bootstrap-vendor.sh` restores it at the pinned commits. The Windows app download is on the Releases page. `khaoss85/youtube-autopilot` was studied for ideas only; it has no licence file, so no code was copied.
