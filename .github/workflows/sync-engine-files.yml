@@ -1,8 +1,8 @@
 name: Sync remaining ADI engine files (one time)
 
 # One-time helper: downloads the archive with the remaining engine and config
-# files (channel/adi-services.json, plan, workers, swarm/learn, tools, openclaw,
-# codex workflow), unpacks them into the repo, then removes this workflow file.
+# files (channel/adi-services.json, plan, workers, swarm/learn, tools, openclaw),
+# unpacks them into the repo, then removes this workflow file.
 
 on:
   workflow_dispatch:
@@ -22,14 +22,14 @@ jobs:
       - name: Download archive, unpack, commit and push
         run: |
           set -euo pipefail
-          curl -fsSL -m 120 -o /tmp/sync.tgz "https://envs.sh/bxIF2Eto.tgz"
-          echo "bf5cc2b08c449e80f54ad5f1eaf1a54943e0f5cb545f77a8fbd9d10d6043a000  /tmp/sync.tgz" | sha256sum -c -
+          curl -fsSL -m 120 -o /tmp/sync.tgz "https://envs.sh/p59NelM2.tgz"
+          echo "a4c5793d1e0c21e1520ea997caa2ae54354ffcb76d3da2ca96a7aabbd596e509  /tmp/sync.tgz" | sha256sum -c -
           tar -xzf /tmp/sync.tgz -C .
           chmod +x tools/setup.sh yt
           rm -f .github/workflows/sync-engine-files.yml
           git config user.name "ADI brain"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -m "Sync remaining engine files: adi-services, plan, workers, swarm, tools, openclaw, codex workflow"
+          git commit -m "Sync remaining engine files: adi-services, plan, workers, swarm, tools, openclaw"
           git push
           git show --stat --oneline HEAD | head -20
