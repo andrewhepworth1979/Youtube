@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-27T14:54:02.195Z",
+  "note": "Built by @GapHunter (./yt swarm). Only real inputs: ADI briefs, data/competitors.json, data/comments.json, and verified items from channel/tech-watch.json. Unmatched leads and unverified watch items need owner review before scripting.",
+  "data_status": {
+    "competitors_file": false,
+    "competitors_in": 0,
+    "comments_file": false,
+    "comments_in": 0,
+    "briefs": 65,
+    "calendar_slots": 48,
+    "tech_watch_file": true,
+    "tech_watch_items": 7,
+    "tech_watch_verified": 0
+  },
+  "services_in_queue": [
+    "cctv",
+    "starlink",
+    "fire-alarms",
+    "data-cabling",
+    "wifi",
+    "tv-wall-mounting",
+    "tv-aerials",
+    "european-satellite",
+    "communal-tv",
+    "cable-repairs",
+    "telephone-engineer",
+    "video-doorbells"
+  ],
+  "queue": [
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "cctv",
+      "brief_id": "cctv-film",
+      "format": "film",
+      "title": "4K CCTV Fitted in One Afternoon for £0 a Month",
+      "why": "calendar slot 2026-12-28 Mon",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "starlink",
+      "brief_id": "starlink-talking-head-1",
+      "format": "talking-head",
+      "title": "Does Starlink Survive UK Storms? 90 mph Mounts Explained",
+      "why": "calendar slot 2026-12-29 Tue",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "fire-alarms",
+      "brief_id": "fire-alarms-film",
+      "format": "film",
+      "title": "HMO Fire Alarm Fixed in 1 Morning With No Ceiling Mess",
+      "why": "calendar slot 2026-12-31 Thu",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "data-cabling",
+      "brief_id": "data-cabling-talking-head-1",
+      "format": "talking-head",
+      "title": "Why Your Ethernet Runs at 100Mbps Not 1Gbps",
+      "why": "calendar slot 2027-01-01 Fri",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "wifi",
+      "brief_id": "wifi-long",
+      "format": "long",
+      "title": "Whole-Home Wi-Fi Guide 2026: Mesh and Access Points",
+      "why": "calendar slot 2027-01-02 Sat",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "tv-wall-mounting",
+      "brief_id": "tv-wall-mounting-film",
+      "format": "film",
+      "title": "Wall-Mounted TV With 0 Wires Showing",
+      "why": "calendar slot 2027-01-04 Mon",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "tv-aerials",
+      "brief_id": "tv-aerials-talking-head-1",
+      "format": "talking-head",
+      "title": "Why Freeview Pixelates: 5 Causes and How to Find Yours",
+      "why": "calendar slot 2027-01-05 Tue",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "european-satellite",
+      "brief_id": "european-satellite-animation",
+      "format": "animation",
+      "title": "1 Dish, 2 Satellites: How Multi-LNB Works",
+      "why": "calendar slot 2027-01-06 Wed",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "communal-tv",
+      "brief_id": "communal-tv-film",
+      "format": "film",
+      "title": "40 Flats, One Roof: Communal TV That Works",
+      "why": "calendar slot 2027-01-07 Thu",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "cable-repairs",
+      "brief_id": "cable-repairs-talking-head-1",
+      "format": "talking-head",
+      "title": "Can You Repair a Cut Ethernet Cable? 10-Year Fix",
+      "why": "calendar slot 2027-01-08 Fri",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "telephone-engineer",
+      "brief_id": "telephone-engineer-long",
+      "format": "long",
+      "title": "Home Phone and Broadband Wiring Guide 2026",
+      "why": "calendar slot 2027-01-09 Sat",
+      "evidence": "channel/adi-services.json"
+    },
+    {
+      "source": "ADI brief",
+      "priority": "normal",
+      "service": "video-doorbells",
+      "brief_id": "video-doorbells-film",
+      "format": "film",
+      "title": "Wired Video Doorbell With 0 Battery to Charge",
+      "why": "calendar slot 2027-01-11 Mon",
+      "evidence": "channel/adi-services.json"
+    }
+  ],
+  "research_leads": [],
+  "tech_watch_needs_check": [
+    {
+      "topic": "Wi-Fi 8 routers and phones (IEEE 802.11bn)",
+      "service": "wifi",
+      "source_url": "https://www.wi-fi.org/",
+      "reason": "not verified"
+    },
+    {
+      "topic": "Starlink new hardware, mounts and plan changes",
+      "service": "starlink",
+      "source_url": "https://www.starlink.com/updates",
+      "reason": "not verified"
+    },
+    {
+      "topic": "Ajax new detectors, hubs and firmware",
+      "service": "ajax-alarm",
+      "source_url": "https://ajax.systems/news/",
+      "reason": "not verified"
+    },
+    {
+      "topic": "Hikvision and Dahua AI camera ranges",
+      "service": "cctv",
+      "source_url": "https://www.hikvision.com/en/newsroom/",
+      "reason": "not verified"
+    },
+    {
+      "topic": "Video doorbells with local storage",
+      "service": "video-doorbells",
+      "source_url": "https://www.eufy.com/",
+      "reason": "not verified"
+    },
+    {
+      "topic": "Freesat and European satellite channel changes",
+      "service": "european-satellite",
+      "source_url": "https://www.freesat.co.uk/",
+      "reason": "not verified"
+    },
+    {
+      "topic": "Ofcom and Openreach phone and copper changes",
+      "service": "telephone-engineer",
+      "source_url": "https://www.ofcom.org.uk/",
+      "reason": "not verified"
+    }
+  ],
+  "warnings": [
+    "No data/competitors.json. Add real outlier videos (title, views, channel_median_views or outlier_multiple, published, url) from the research skills; nothing invented.",
+    "No data/comments.json. Add real viewer comments/questions (text, video_title, url).",
+    "7 tech-watch item(s) need a human check before they can enter the queue (verified, official source_url and evidence required)."
+  ]
+}

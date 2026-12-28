@@ -14,31 +14,94 @@
       "service_area": "Yorkshire, Lancashire, Greater Manchester, Cheshire, Humberside, Lincolnshire, Nottinghamshire and Teesside"
     }
   },
-  "services": ["cctv", "starlink", "ajax-alarm", "fire-alarms", "data-cabling", "wifi", "tv-wall-mounting", "tv-aerials", "european-satellite", "communal-tv", "cable-repairs", "telephone-engineer", "video-doorbells"],
+  "services": [
+    "cctv",
+    "starlink",
+    "ajax-alarm",
+    "fire-alarms",
+    "data-cabling",
+    "wifi",
+    "tv-wall-mounting",
+    "tv-aerials",
+    "european-satellite",
+    "communal-tv",
+    "cable-repairs",
+    "telephone-engineer",
+    "video-doorbells"
+  ],
   "pillars": [
-    {"name": "Real jobs on film", "format": "film", "rule": "Before and after, one clear problem, one visible proof (app, meter, test), phone number at the end"},
-    {"name": "One question, one answer", "format": "talking-head", "rule": "Gary answers a real customer question in 25 to 45 seconds. No intro, answer in the first line"},
-    {"name": "Simple animated explainer", "format": "animation", "rule": "One mechanism explained with 4 to 6 scenes: how it works or why the cheap option fails"},
-    {"name": "The proper guide", "format": "long", "rule": "One service, 6 to 12 minutes, prices, options, mistakes and what ADI does"}
+    {
+      "name": "Real jobs on film",
+      "format": "film",
+      "rule": "Before and after, one clear problem, one visible proof (app, meter, test), phone number at the end"
+    },
+    {
+      "name": "One question, one answer",
+      "format": "talking-head",
+      "rule": "Gary answers a real customer question in 25 to 45 seconds. No intro, answer in the first line"
+    },
+    {
+      "name": "Simple animated explainer",
+      "format": "animation",
+      "rule": "One mechanism explained with 4 to 6 scenes: how it works or why the cheap option fails"
+    },
+    {
+      "name": "The proper guide",
+      "format": "long",
+      "rule": "One service, 6 to 12 minutes, prices, options, mistakes and what ADI does"
+    }
   ],
   "keyword_rules": {
     "one_target_page_per_video": true,
     "primary_keyword_in_first_40_chars_of_title": true,
     "primary_keyword_spoken_in_first_5_seconds": true,
     "location_in_one_of_three_titles": true,
-    "description_must_include": ["hook", "target page link with UTM", "price from the site", "phone number"],
+    "description_must_include": [
+      "hook",
+      "target page link with UTM",
+      "price from the site",
+      "phone number"
+    ],
     "no_keyword_stuffing": true,
     "data_file": "channel/adi-services.json"
   },
   "format": {
-    "short": {"aspect": "9:16", "ideal_seconds": [20, 60], "hard_seconds": [8, 180], "scenes": [4, 7]},
-    "long": {"aspect": "16:9", "ideal_seconds": [360, 900], "hard_seconds": [60, 3600], "when_to_start": "From week 1 on Saturday slots, or every second week if time is tight"}
+    "short": {
+      "aspect": "9:16",
+      "ideal_seconds": [
+        20,
+        60
+      ],
+      "hard_seconds": [
+        8,
+        180
+      ],
+      "scenes": [
+        4,
+        7
+      ]
+    },
+    "long": {
+      "aspect": "16:9",
+      "ideal_seconds": [
+        360,
+        900
+      ],
+      "hard_seconds": [
+        60,
+        3600
+      ],
+      "when_to_start": "From week 1 on Saturday slots, or every second week if time is tight"
+    }
   },
   "packaging": {
     "title_max_chars": 100,
     "title_desktop_chars": 60,
     "title_mobile_chars": 40,
-    "thumbnail_words": [2, 4],
+    "thumbnail_words": [
+      2,
+      4
+    ],
     "description_min_chars": 80,
     "ai_note": "Animated explainers use AI-assisted visuals and voice. Real job films are our own footage. Facts and prices checked by Gary Pearce.",
     "realistic_ai_label_needed": false
@@ -48,7 +111,14 @@
     "shorts_per_week": 5,
     "long_per_weeks": 2,
     "weekly_review_day": "Sunday",
-    "slot_plan": ["Mon film", "Tue talking-head", "Wed animation", "Thu film", "Fri talking-head", "Sat long guide"],
+    "slot_plan": [
+      "Mon film",
+      "Tue talking-head",
+      "Wed animation",
+      "Thu film",
+      "Fri talking-head",
+      "Sat long guide"
+    ],
     "shorts_share_target": "Shorts lead discovery; long guides carry the search traffic and watch time"
   },
   "truth_rules": [
@@ -60,7 +130,13 @@
     "Label animated explainers as made with AI tools. Film of real jobs needs no AI label.",
     "No keyword stuffing. One service and one target page per video."
   ],
-  "quality_gate": {"hook_min": 55, "hook_strong": 72, "title_min": 70, "block_on_duplicate_title_thumb": true, "require_thumbnail": true},
+  "quality_gate": {
+    "hook_min": 55,
+    "hook_strong": 72,
+    "title_min": 70,
+    "block_on_duplicate_title_thumb": true,
+    "require_thumbnail": true
+  },
   "approval": {
     "approve_every_upload": true,
     "public_publish_needs_explicit_yes": true,
@@ -69,6 +145,43 @@
   },
   "budget": {
     "free_path": "Free local studio + free OpenRouter model + GitHub Actions",
-    "optional_keys": ["OPENROUTER_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"]
+    "optional_keys": [
+      "OPENROUTER_API_KEY",
+      "GEMINI_API_KEY",
+      "ANTHROPIC_API_KEY"
+    ]
+  },
+  "coverage": {
+    "service_area_counties": [
+      "Yorkshire (North, South, West and East Riding)",
+      "Lancashire",
+      "Greater Manchester",
+      "Cheshire",
+      "Humberside",
+      "Lincolnshire",
+      "Nottinghamshire",
+      "Teesside (North Yorkshire and County Durham)"
+    ],
+    "uk_counties_count": 108,
+    "uk_counties_source": "channel/adi-services.json coverage.uk_counties",
+    "local_title_rule": "A title that offers ADI's fitting service uses only a service-area town or county. Titles for other UK counties are informational guides only and must not claim ADI installs there.",
+    "worldwide_rule": "Camera, satellite, alarm, cabling and Wi-Fi explainers that are not about an ADI site visit go worldwide: leave the location out of the title and keywords, for example 'Why is my CCTV black and white at night', and say in the description where ADI fits. A title that offers ADI's fitting service uses a service-area location only.",
+    "worldwide_services": [
+      "cctv",
+      "starlink",
+      "ajax-alarm",
+      "fire-alarms",
+      "data-cabling",
+      "wifi",
+      "tv-wall-mounting",
+      "tv-aerials",
+      "european-satellite",
+      "communal-tv",
+      "cable-repairs",
+      "telephone-engineer",
+      "video-doorbells"
+    ],
+    "tech_watch_file": "channel/tech-watch.json",
+    "tech_watch_rule": "Only an item with verified=true, an official source_url and evidence (quote or link) may enter the topic queue. Unverified items stay on the watch list for a human to check. Never announce a release date or spec without an official source."
   }
 }

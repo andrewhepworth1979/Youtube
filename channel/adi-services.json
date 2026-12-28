@@ -1,0 +1,1887 @@
+{
+  "brand": {
+    "name": "ADI Communications LTD",
+    "short_name": "ADI Communications",
+    "owner": "Gary Pearce",
+    "phone": "07860 244 274",
+    "site": "https://adicommunications.co.uk",
+    "tagline": "CCTV, Starlink, aerials, alarms and cabling. Installed by the same local engineer since 1999.",
+    "promise": "Certified installation. Zero monthly fees. One engineer who answers the phone.",
+    "area": "Yorkshire, Lancashire, Greater Manchester, Cheshire, Humberside, Lincolnshire, Nottinghamshire and Teesside",
+    "proof": [
+      "Trading since 1999 (25+ years)",
+      "Verified review score 9.98/10 from 84+ reviews",
+      "£10 million public liability insurance",
+      "Same lead engineer, Gary Pearce, on every job",
+      "£0 monthly fees on CCTV, Starlink and Ajax alarms"
+    ],
+    "links": {
+      "home": "https://adicommunications.co.uk/",
+      "about": "https://adicommunications.co.uk/about/",
+      "reviews": "https://adicommunications.co.uk/installation-reviews/",
+      "gallery": "https://adicommunications.co.uk/installation-gallery/",
+      "contact": "https://adicommunications.co.uk/contact/",
+      "tools": "https://adicommunications.co.uk/tools/"
+    }
+  },
+  "locations": [
+    "Leeds",
+    "Bradford",
+    "Wakefield",
+    "Huddersfield",
+    "Halifax",
+    "York",
+    "Harrogate",
+    "Sheffield",
+    "Doncaster",
+    "Rotherham",
+    "Barnsley",
+    "Hull",
+    "Grimsby",
+    "Scunthorpe",
+    "Keighley",
+    "Skipton",
+    "Dewsbury",
+    "Pontefract",
+    "Castleford",
+    "Chesterfield",
+    "Manchester",
+    "Bolton",
+    "Oldham",
+    "Stockport",
+    "Wigan",
+    "Preston",
+    "Blackburn",
+    "Burnley",
+    "Blackpool",
+    "Warrington",
+    "Chester",
+    "Crewe",
+    "Macclesfield",
+    "Lincoln",
+    "Nottingham",
+    "Derby",
+    "Middlesbrough",
+    "Darlington",
+    "Durham",
+    "Newcastle",
+    "Sunderland"
+  ],
+  "services": [
+    {
+      "slug": "cctv",
+      "name": "4K and 8K CCTV installation",
+      "url": "https://adicommunications.co.uk/cctv-installation/",
+      "price": "From £199 + VAT to fit your kit, or from £299 + VAT supplied and fitted",
+      "keywords": {
+        "primary": [
+          "cctv installation yorkshire",
+          "4k cctv installation",
+          "cctv installer near me",
+          "cctv supply and fit",
+          "hikvision cctv installer",
+          "cctv with no monthly fee"
+        ],
+        "secondary": [
+          "colourvu cctv",
+          "dahua tioc",
+          "8k cctv",
+          "poe cctv system",
+          "cctv night vision colour",
+          "cctv for home",
+          "cctv for business",
+          "ai human detection cctv"
+        ],
+        "questions": [
+          "how much does cctv installation cost uk",
+          "can cctv have no monthly fees",
+          "why is my cctv black and white at night",
+          "can cctv read number plates at night",
+          "what is dori in cctv",
+          "are cctv cameras gdpr compliant uk"
+        ]
+      },
+      "shots": [
+        "Walk up to the van, side panel in shot",
+        "Wide before shot of the house",
+        "Camera bracket fixed to soffit",
+        "Pure copper Cat6 into alloy junction box",
+        "NVR and WD Purple drive on the shelf",
+        "Phone app live view in full colour at night",
+        "Homeowner looking at the phone",
+        "Wide after shot from the same spot"
+      ],
+      "films": [
+        {
+          "title": "4K CCTV Fitted in One Afternoon for £0 a Month",
+          "hook": "Your 4 CCTV cameras cost £0 a month. Here is how we fitted them in one afternoon.",
+          "thumb": "NO SUBSCRIPTION",
+          "shots": [
+            "gate and drive",
+            "camera mounted",
+            "cable run",
+            "app night view",
+            "owner reaction"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Can CCTV really have no monthly fee?",
+          "title": "CCTV With £0 Monthly Fees: Where Footage Lives",
+          "hook": "Why does your CCTV cost £0 a month? Here is where the footage lives and how it works.",
+          "thumb": "ON YOUR PHONE"
+        },
+        {
+          "q": "Wired or wireless CCTV?",
+          "title": "Wired or Wireless CCTV? What Lasts 10 Years",
+          "hook": "Your wireless CCTV battery can die at 2am. Here is why wired cameras last 10 years.",
+          "thumb": "BATTERY WARNING"
+        }
+      ],
+      "animation": {
+        "title": "Why 4K CCTV Sees Colour at Night",
+        "hook": "Why does your 4K CCTV lose colour at night? Here is how to keep it for £0 a month.",
+        "thumb": "PITCH DARK",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a house at night, one camera above the drive",
+            "line": "Most CCTV cameras switch to black and white at night. They need infrared light to see.",
+            "text": "NIGHT"
+          },
+          {
+            "visual": "Split flat vector illustration: black and white camera image on the left, full colour on the right",
+            "line": "A ColorVu camera uses a large aperture lens. It gathers enough light to keep full colour, even in the dark.",
+            "text": "FULL COLOUR"
+          },
+          {
+            "visual": "Flat vector illustration of a phone showing a colour camera view of a driveway with a person in a red coat",
+            "line": "That matters when you need to describe a coat, a car or a face to the police.",
+            "text": "RED COAT"
+          },
+          {
+            "visual": "Flat vector illustration of a recorder box and a hard drive with a small padlock",
+            "line": "The footage records to a hard drive in your house. No cloud plan. No monthly fee. You own it.",
+            "text": "NO FEES"
+          },
+          {
+            "visual": "Flat vector illustration of the ADI Communications van parked outside a Yorkshire stone house",
+            "line": "ADI Communications fits it in one visit. Call or text Gary on 07860 244 274 for a quote.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "CCTV Installation UK Cost Guide 2026: Real Prices",
+        "hook": "Your 4-camera CCTV can cost more than you think. Here is what UK fitters charge in 2026.",
+        "outline": [
+          "What a 4-camera 4K system includes and what it costs from ADI Communications",
+          "Hard drive, cloud and app: which parts add a monthly fee and which do not",
+          "Night vision, DORI and number plates: the three specs that matter",
+          "GDPR, neighbours and signage: the rules in plain English",
+          "Real customer result and how to book a survey"
+        ],
+        "thumb": "READ THIS FIRST"
+      },
+      "field_notes": [
+        "Ask how many cameras and where each one points before quoting. Cable routes and mounting height often matter more than the camera brand.",
+        "At night, test the real footage at the distance that matters: a face at the door, a number plate on the drive.",
+        "Check for existing power and network points on site before promising a one-day fit.",
+        "Show the customer the app and playback before leaving. No monthly fee means local storage, not a cloud plan."
+      ],
+      "worldwide_keywords": [
+        "why is cctv black and white at night",
+        "cctv colour at night explained",
+        "how does 4k cctv work",
+        "cctv without monthly fee"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "starlink",
+      "name": "SpaceX Starlink satellite broadband installation",
+      "url": "https://adicommunications.co.uk/starlink-internet-installation/",
+      "price": "From £199 + VAT (from £249 + VAT with a chimney cradle)",
+      "keywords": {
+        "primary": [
+          "starlink installation yorkshire",
+          "starlink installer near me",
+          "starlink roof mount",
+          "starlink chimney mount",
+          "starlink installation cost uk",
+          "starlink installation lancashire"
+        ],
+        "secondary": [
+          "starlink high winds",
+          "starlink mesh wifi",
+          "starlink bypass mode",
+          "starlink for rural homes",
+          "starlink vs 4g broadband",
+          "starlink mini install",
+          "starlink cable routing",
+          "starlink farm broadband"
+        ],
+        "questions": [
+          "can starlink survive a storm uk",
+          "how much does starlink installation cost",
+          "starlink vs 4g for rural internet",
+          "how to get wifi to a garden office",
+          "where should a starlink dish be mounted",
+          "can i use my own router with starlink"
+        ]
+      },
+      "shots": [
+        "Dish and mount kit on the ground before the job",
+        "Ladder going up to the chimney or gable",
+        "Chimney cradle lashed in place",
+        "Dish aligned, app showing clear sky",
+        "Cable entering the house through a sealed grommet",
+        "Speed test on a phone (150 to 350 Mbps)",
+        "Rural view with no phone lines in sight",
+        "Customer on a video call"
+      ],
+      "films": [
+        {
+          "title": "Storm-Proof Starlink Mount Rated for 90mph Winds",
+          "hook": "Your Starlink dish can survive 90 mph winds. Here is how we stop it coming loose.",
+          "thumb": "CHIMNEY CRADLE",
+          "shots": [
+            "chimney from below",
+            "cradle and lashing bands",
+            "dish on chimney",
+            "sky view check",
+            "speed test"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Does Starlink work in a storm?",
+          "title": "Does Starlink Survive UK Storms? 90 mph Mounts Explained",
+          "hook": "Can your Starlink survive a 90 mph UK storm? Here is why the mount can fail first.",
+          "thumb": "WIND TEST"
+        },
+        {
+          "q": "Starlink or 4G for a rural home?",
+          "title": "Starlink vs 4G Rural Broadband: 5 Mbps to 300 Mbps",
+          "hook": "You lose 5 Mbps every evening on rural broadband. Here is why Starlink or 4G can fix it.",
+          "thumb": "WHICH WINS?"
+        }
+      ],
+      "animation": {
+        "title": "How a Starlink Dish Tracks Satellites 100 Times a Second",
+        "hook": "Why can your Starlink lose signal in heavy rain? Here is how the dish finds the sky 100 times a second.",
+        "thumb": "LOW ORBIT",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a Starlink dish on a Yorkshire roof looking up at the night sky",
+            "line": "A Starlink dish is a flat panel with hundreds of small antennas inside.",
+            "text": "THE DISH"
+          },
+          {
+            "visual": "Flat vector illustration of Earth with a ring of small satellites moving overhead",
+            "line": "Those satellites move across the sky. There is no fixed dish angle to find.",
+            "text": "LOW ORBIT"
+          },
+          {
+            "visual": "Flat vector illustration of a fan of blue beams steering from the dish to satellites",
+            "line": "The panel steers its radio beam electronically, many times a second.",
+            "text": "BEAM STEERING"
+          },
+          {
+            "visual": "Flat vector illustration of a chimney mount with a clear sky view and a tree blocking one side",
+            "line": "That is why the mount matters. Get it above the roof and away from trees, and you keep 150 to 350 megabits.",
+            "text": "CLEAR SKY"
+          },
+          {
+            "visual": "Flat vector illustration of the ADI Communications van outside a stone farmhouse",
+            "line": "ADI Communications fits the sturdy chimney and roof mount. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Starlink Installation UK 2026: Real Cost and Speeds",
+        "hook": "Your Starlink install can cost £199 or £500. Here is what UK fitters really charge in 2026.",
+        "outline": [
+          "What Starlink Gen 3 and Mini cost, and what the installation adds",
+          "Chimney cradle, gable bracket and ridge mount: which one fits your house",
+          "How Gary checks the sky view and tests speed before he leaves",
+          "Starlink, mesh wifi and bypass mode: getting it round the whole house",
+          "When 4G or fixed wireless is cheaper, and when it is not"
+        ],
+        "thumb": "SKY CHECK"
+      },
+      "field_notes": [
+        "Test the sky view before drilling. Trees, chimneys and the wrong roof side cause most slow speeds.",
+        "Cable entry and where the router lives decide whether one cable run is easy or hard. Check both before quoting.",
+        "In storms the mount fails first. Match the mount to the roof type and route the cable so water cannot run into the house.",
+        "Starlink needs mains power at the router. Plan for a socket or an outdoor-rated supply."
+      ],
+      "worldwide_keywords": [
+        "how does starlink work",
+        "starlink storm mount",
+        "starlink cable routing",
+        "starlink sky view"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "ajax-alarm",
+      "name": "Ajax Grade 2 smart intruder alarms",
+      "url": "https://adicommunications.co.uk/ajax-alarm/",
+      "price": "From £545 to £599 complete supply and fit",
+      "keywords": {
+        "primary": [
+          "ajax alarm installation",
+          "ajax alarm installer near me",
+          "ajax alarm yorkshire",
+          "smart intruder alarm no monthly fee",
+          "grade 2 wireless alarm",
+          "motioncam alarm"
+        ],
+        "secondary": [
+          "ajax hub 2 plus",
+          "ajax vs ring alarm",
+          "wireless burglar alarm no subscription",
+          "pet immune alarm",
+          "intruder alarm cost uk",
+          "alarm with camera verification",
+          "en 50131 grade 2"
+        ],
+        "questions": [
+          "does ajax need a monthly subscription",
+          "how fast is motioncam photo verification",
+          "what is grade 2 alarm",
+          "will my dog set off the alarm",
+          "ajax vs ring alarm uk",
+          "do i need a landline for an alarm"
+        ]
+      },
+      "shots": [
+        "Hub on the hallway wall with cover off",
+        "MotionCam PIR fitted in the corner",
+        "Phone shows the photo alert",
+        "Test walk across the room, PIR red light",
+        "StreetSiren on the outside wall",
+        "App arming screen",
+        "Customer looking at the photo on their phone",
+        "Dog walking past the sensor without an alarm"
+      ],
+      "films": [
+        {
+          "title": "Ajax Alarm Sends a Photo in 0.15 Seconds",
+          "hook": "Your phone buzzes 0.15 seconds after a stranger steps on your drive. Here is how you see the photo before they reach the door.",
+          "thumb": "CAUGHT ON CAM",
+          "shots": [
+            "drive at dusk",
+            "PIR trigger light",
+            "phone buzz with photo",
+            "photo close-up",
+            "siren test"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Does an Ajax alarm need a monthly plan?",
+          "title": "Ajax Alarm Fees: £0 a Month Explained in 60 Seconds",
+          "hook": "Why does your Ajax alarm cost £0 a month? Here is how it works without a contract.",
+          "thumb": "NO CONTRACT"
+        },
+        {
+          "q": "Will a pet set off the alarm?",
+          "title": "Will a 25kg Dog Trigger an Ajax Alarm?",
+          "hook": "Will your 25kg dog set off the alarm at 2am? Here is how pet immunity stops it before you wake.",
+          "thumb": "PET TEST"
+        }
+      ],
+      "animation": {
+        "title": "What Ajax MotionCam Sees in 0.15 Seconds",
+        "hook": "Why does your alarm go off at 2am? Here is how Ajax shows you a photo in 0.15 seconds before you get up.",
+        "thumb": "2AM PHOTO",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a dark hallway at night with a PIR sensor on the wall",
+            "line": "A normal alarm only knows something moved. You get a siren and a guess.",
+            "text": "2AM"
+          },
+          {
+            "visual": "Flat vector illustration of a MotionCam sensor taking a burst of three photos with a flash",
+            "line": "Ajax MotionCam takes one to five photos the moment it detects a person.",
+            "text": "PHOTO BURST"
+          },
+          {
+            "visual": "Flat vector illustration of a smartphone screen showing a clear photo of a person at a door",
+            "line": "The photos reach your phone in 0.15 seconds. You can see exactly what triggered it.",
+            "text": "0.15s"
+          },
+          {
+            "visual": "Flat vector illustration of a cat walking past the same sensor with a small green tick",
+            "line": "Pets and passing cars are ignored. You only get alerts that matter.",
+            "text": "NO FALSE ALARMS"
+          },
+          {
+            "visual": "Flat vector illustration of a tester in an ADI Communications van fitting a hub",
+            "line": "ADI Communications fits Grade 2 Ajax alarms with no monthly fee. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Ajax Alarm Review 2026: Real Cost and No-Fee Setup",
+        "hook": "Your £545 Ajax alarm can cost £0 a month. Here is why it beats a contract alarm for your home.",
+        "outline": [
+          "What comes in a £545 Ajax kit and what the bigger systems add",
+          "How MotionCam photo verification cuts false call-outs",
+          "Jeweller radio, jamming and dual-path alerts explained simply",
+          "Running costs: the app, the SIM and why there is no monthly fee",
+          "Who should choose Ajax and who should choose a monitored alarm"
+        ],
+        "thumb": "WORTH IT?"
+      },
+      "field_notes": [
+        "Walk the entry points first: doors, garage, side gates and easy windows. Sensors follow the walk, not a template.",
+        "Hubs and keypads need good radio signal paths. Check the signal in each room before fixing sensors.",
+        "Show the app and the backup battery before leaving. Test the siren and a real alarm trigger with the customer."
+      ],
+      "worldwide_keywords": [
+        "how do wireless alarm sensors work",
+        "ajax motioncam explained",
+        "alarm with no monthly fee"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "fire-alarms",
+      "name": "Wireless fire and life safety alarms",
+      "url": "https://adicommunications.co.uk/wireless-fire-alarms/",
+      "price": "From £495 complete supply and fit",
+      "keywords": {
+        "primary": [
+          "wireless fire alarm installation",
+          "bs 5839-6",
+          "hmo fire alarm installation",
+          "landlord fire alarm compliance",
+          "wireless smoke alarm installer",
+          "en 54 fire alarm"
+        ],
+        "secondary": [
+          "interlinked smoke alarms",
+          "heat alarm vs smoke alarm",
+          "10 year lithium smoke alarm",
+          "fire alarm certificate",
+          "hmo landlord rules",
+          "holiday let fire alarms",
+          "wireless fire detection yorkshire"
+        ],
+        "questions": [
+          "do landlords need interlinked smoke alarms",
+          "what is bs 5839-6 grade d1",
+          "wireless or wired fire alarms",
+          "how much does a landlord fire alarm system cost",
+          "do i need a fire alarm certificate for an hmo",
+          "where should smoke alarms be fitted in a rental"
+        ]
+      },
+      "shots": [
+        "Inside an HMO hallway before the work",
+        "Detector fixed to ceiling with no trunking",
+        "All detectors on the app or panel",
+        "Press the test button, all alarms sound",
+        "Close-up of the 10-year lithium battery",
+        "Landlord signing off or shaking hands",
+        "Finished hallway, no mess",
+        "Phone shows low-battery alert"
+      ],
+      "films": [
+        {
+          "title": "HMO Fire Alarm Fixed in 1 Morning With No Ceiling Mess",
+          "hook": "Your HMO can fail its fire alarm check. Here is how we fix it in 1 morning without cutting a ceiling.",
+          "thumb": "ZERO TRUNKING",
+          "shots": [
+            "hallway before",
+            "detector twist and lock",
+            "test all sound",
+            "app test",
+            "hallway after"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "What fire alarms do landlords need?",
+          "title": "Landlord Fire Alarm Rules UK: What You Need in 2026",
+          "hook": "Do you rent out a flat? Here is why 3 fire alarm rules stop a fine in 2026.",
+          "thumb": "PASS THE CHECK"
+        },
+        {
+          "q": "Wireless or wired fire alarms?",
+          "title": "Wireless vs Wired Fire Alarms: 1 Mess-Free Option",
+          "hook": "Why would you waste money cutting ceilings for 1 fire alarm? Here is how wireless saves the plaster.",
+          "thumb": "NO HOLES"
+        }
+      ],
+      "animation": {
+        "title": "Why 1 Linked Smoke Alarm Can Wake a Whole House",
+        "hook": "A fire starts downstairs at 3am. Here is why your upstairs alarm can fail before you wake.",
+        "thumb": "3AM TEST",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a two-storey house at night with a small orange glow in the kitchen",
+            "line": "A fire can fill a downstairs room while the people upstairs stay asleep.",
+            "text": "3AM"
+          },
+          {
+            "visual": "Flat vector illustration of one smoke alarm sounding on a landing",
+            "line": "A single alarm at the top of the stairs is often too quiet to wake you.",
+            "text": "TOO QUIET"
+          },
+          {
+            "visual": "Flat vector illustration of four linked smoke and heat alarms in different rooms all sounding at once",
+            "line": "Interlinked alarms share one wireless network. When one senses smoke, they all sound together.",
+            "text": "ALL SOUND"
+          },
+          {
+            "visual": "Flat vector illustration of a phone showing a smoke alert notification and a 10-year battery icon",
+            "line": "Some systems also send an alert to your phone. Sealed batteries last up to ten years.",
+            "text": "10 YEARS"
+          },
+          {
+            "visual": "Flat vector illustration of an installer fitting a round detector to a clean white ceiling",
+            "line": "ADI Communications fits BS 5839-6 systems for homes, HMOs and holiday lets. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "BS 5839-6 Fire Alarms for Landlords: 2026 Simple Guide",
+        "hook": "Your rental property can fail a fire alarm check. Here is what BS 5839-6 asks for and what it costs.",
+        "outline": [
+          "BS 5839-6 grades in plain English: what a home, HMO and holiday let need",
+          "Where to place smoke and heat alarms, and why kitchens are different",
+          "Why wireless interlinked systems suit occupied and freshly decorated homes",
+          "Battery life, testing and the paperwork a landlord should keep",
+          "What a typical ADI installation looks like and how to book"
+        ],
+        "thumb": "PASS THE CHECK"
+      },
+      "field_notes": [
+        "Wireless fire alarms are chosen for speed and no ceiling mess. Keep smoke sensors away from kitchens and bathrooms where steam causes false alarms.",
+        "In rented homes and HMOs, check the grade and sensor positions against the current British Standard and the responsible person's risk assessment before quoting.",
+        "Test every sounder on the day and show the customer how to log a false alarm."
+      ],
+      "worldwide_keywords": [
+        "how do wireless fire alarms work",
+        "optical vs ionisation smoke alarm",
+        "does steam set off a smoke alarm"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "data-cabling",
+      "name": "Cat6a and Cat7 data cabling",
+      "url": "https://adicommunications.co.uk/data-cabling/",
+      "price": "From £129 + VAT per point (Cat6a from £149 + VAT)",
+      "keywords": {
+        "primary": [
+          "cat6a installation",
+          "data cabling installer yorkshire",
+          "cat7 installation",
+          "network cabling installation",
+          "hardwire ethernet house",
+          "fluke certified cabling"
+        ],
+        "secondary": [
+          "cat6 vs cat6a",
+          "garden office ethernet",
+          "swa cable installation",
+          "poe installation",
+          "wifi 7 access point",
+          "pure copper vs cca cable",
+          "10gbps home network"
+        ],
+        "questions": [
+          "is cat6a worth it for home",
+          "why is my ethernet only 100mbps",
+          "how to get internet to a garden office",
+          "can i run ethernet outside",
+          "cat6 vs cat7 which is better",
+          "what is fluke certification"
+        ]
+      },
+      "shots": [
+        "Reel of pure copper Cat6a cable, copper cutters close-up",
+        "Patch panel termination",
+        "Fluke tester plugged in, passing screen",
+        "SWA cable going into a trench to the garden office",
+        "Desk with laptop showing 10Gbps link speed",
+        "Access point fixed to ceiling",
+        "Outbuilding wall with cable entering through a gland",
+        "Customer's speed test on screen"
+      ],
+      "films": [
+        {
+          "title": "10Gbps Internet to a Garden Office in One Day",
+          "hook": "Your garden office can get 10Gbps with one cable. Here is how we run it before winter.",
+          "thumb": "UNDER THE LAWN",
+          "shots": [
+            "garden office from the house",
+            "trench line",
+            "SWA cable",
+            "Fluke test",
+            "laptop speed test"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why is my Ethernet only 100Mbps?",
+          "title": "Why Your Ethernet Runs at 100Mbps Not 1Gbps",
+          "hook": "Why does your gigabit Ethernet run at 100 Mbps? Here is the cheap cable mistake that can cost you speed.",
+          "thumb": "CHECK THE WIRE"
+        },
+        {
+          "q": "Is Cat6a worth it?",
+          "title": "Cat6a vs Cat6: Is It Worth It for a Home?",
+          "hook": "Why would you waste money on Cat6a for your house? Here is when it pays back in 10 years.",
+          "thumb": "10 YEAR TEST"
+        }
+      ],
+      "animation": {
+        "title": "Why 1 Cheap Cable Cuts Your Internet to 100Mbps",
+        "hook": "Why does your 1 gigabit internet lose speed at 100 megabits? Here is the cable to blame.",
+        "thumb": "FAKE COPPER",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a network cable cut open, copper strands on one side and shiny silver strands on the other",
+            "line": "Cheap cable uses copper-coated aluminium. It looks like copper. It does not perform like copper.",
+            "text": "FAKE COPPER"
+          },
+          {
+            "visual": "Flat vector illustration of an RJ45 plug with only four wires connected instead of eight",
+            "line": "Some cheap cables only connect four wires. That limits you to 100 megabits, even on gigabit internet.",
+            "text": "4 WIRES"
+          },
+          {
+            "visual": "Flat vector illustration of a laptop speed test showing 100 Mbps next to a gigabit router",
+            "line": "So your router is fast, your internet is fast, and your cable holds it all back.",
+            "text": "100 MBPS"
+          },
+          {
+            "visual": "Flat vector illustration of a Fluke tester passing a pure copper Cat6a link",
+            "line": "Proper solid copper Cat6a handles 10 gigabits. We test every link before we sign it off.",
+            "text": "10 Gbps"
+          },
+          {
+            "visual": "Flat vector illustration of an ADI Communications engineer at a patch panel",
+            "line": "ADI Communications installs tested Cat6a and Cat7 cabling. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Home Ethernet 2026: Cat6 vs Cat6a, Cost and Wi-Fi 7",
+        "hook": "Your home network can lose 10Gbps if it is wired wrong. Here is what that costs in 2026.",
+        "outline": [
+          "Cat5e, Cat6, Cat6a and Cat7: what each one can carry and when it matters",
+          "Where to put sockets: TV, desk, access point and doorbell",
+          "Garden offices and outbuildings: SWA cable, glands and trenched routes",
+          "PoE and Wi-Fi 7 access points: powering devices over one cable",
+          "What Fluke certification proves and what ADI hands over at the end"
+        ],
+        "thumb": "WIRE IT IN"
+      },
+      "field_notes": [
+        "Run Cat6a or Cat7 away from mains cables and metal containment to keep speeds and shielding intact.",
+        "Test every outlet with a cable tester and show the customer the result. Label both ends of each run.",
+        "Check loft and wall routes before quoting. Plaster, fire breaks and exterior walls decide the time."
+      ],
+      "worldwide_keywords": [
+        "cat6a vs cat7",
+        "why does ethernet run at 100mbps",
+        "how to test ethernet cable"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "wifi",
+      "name": "Whole-home Wi-Fi and mesh installation",
+      "url": "https://adicommunications.co.uk/wifi-installation/",
+      "price": "From £149 + VAT per hardwired access point",
+      "keywords": {
+        "primary": [
+          "whole home wifi installation",
+          "wifi installer yorkshire",
+          "hardwired wifi access point",
+          "mesh wifi installation",
+          "wifi dead spot fix"
+        ],
+        "secondary": [
+          "unifi home install",
+          "poe wifi access point",
+          "garden office wifi",
+          "wifi 7 home",
+          "mesh vs access point",
+          "wifi booster not working",
+          "starlink mesh wifi"
+        ],
+        "questions": [
+          "mesh or wired access points",
+          "why is my wifi slow upstairs",
+          "how to get wifi in the garden",
+          "do i need wifi 7",
+          "can starlink use mesh wifi",
+          "why does wifi drop in a thick-walled house"
+        ]
+      },
+      "shots": [
+        "Phone speed test in the dead-spot room (before)",
+        "Cable run through the loft",
+        "Access point fixed to the landing ceiling",
+        "Speed test in the same room (after)",
+        "Garden office with full bars",
+        "App network map",
+        "Family using tablets in different rooms",
+        "Final wide shot of the house"
+      ],
+      "films": [
+        {
+          "title": "One Bar of Wi-Fi Fixed Without a Booster",
+          "hook": "You lose Wi-Fi in the bedroom every night. Here is how we fixed it in 1 afternoon without a booster.",
+          "thumb": "DEAD SPOT GONE",
+          "shots": [
+            "phone showing one bar",
+            "loft cable",
+            "ceiling access point",
+            "phone showing full bars",
+            "garden check"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Mesh or wired access points?",
+          "title": "Mesh Wi-Fi vs Wired Access Points: 1 Clear Winner",
+          "hook": "Why is your Wi-Fi booster cutting your speed to 50Mbps? Here is how 1 wired access point stops it.",
+          "thumb": "HALF SPEED"
+        },
+        {
+          "q": "How do I get Wi-Fi in the garden?",
+          "title": "How to Get Wi-Fi to a Garden Office in 1 Day",
+          "hook": "Why does your garden office Wi-Fi fail at 20 metres? Here is how 1 cable fixes it.",
+          "thumb": "BRICK WALL"
+        }
+      ],
+      "animation": {
+        "title": "Why 1 Wi-Fi Booster Cuts Your Speed in Half",
+        "hook": "Why does your Wi-Fi booster make you lose half your speed? Here is how 1 cable fixes every room.",
+        "thumb": "TWO HOPS",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a router in a living room and a small plug-in booster in a hallway",
+            "line": "A plug-in booster listens to the router over Wi-Fi, then repeats the signal.",
+            "text": "BOOSTER"
+          },
+          {
+            "visual": "Flat vector illustration of radio waves making two hops, each hop smaller, with a speed label dropping",
+            "line": "Every wireless hop cuts the speed. Two hops can leave you with half, or less.",
+            "text": "TWO HOPS"
+          },
+          {
+            "visual": "Flat vector illustration of a ceiling access point connected by a cable through the loft",
+            "line": "A wired access point uses one Ethernet cable. It sends full speed straight to the room.",
+            "text": "ONE CABLE"
+          },
+          {
+            "visual": "Flat vector illustration of a phone showing full bars in a bedroom and a garden office with strong signal",
+            "line": "One access point upstairs and one in the garden office is often all a house needs.",
+            "text": "FULL BARS"
+          },
+          {
+            "visual": "Flat vector illustration of an ADI Communications van and an engineer on a ladder in a loft",
+            "line": "ADI Communications installs hardwired Wi-Fi that reaches every room. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Whole-Home Wi-Fi Guide 2026: Mesh and Access Points",
+        "hook": "Your house has 3 dead Wi-Fi spots. Here is how to fix them in 2026 without another booster.",
+        "outline": [
+          "Why thick walls, foil-backed plasterboard and old cabling cause dead spots",
+          "Mesh kits vs wired access points: cost, speed and when each fits",
+          "Where to place access points and how to power them with PoE",
+          "Garden offices and outbuildings: cable or wireless bridge",
+          "Wi-Fi 7: who needs it now and who can wait"
+        ],
+        "thumb": "DEAD SPOTS"
+      },
+      "field_notes": [
+        "Survey on site with the customer's device, not just a floor plan. Look at dead spots and the router position first.",
+        "Ethernet backhaul between mesh nodes beats repeaters on thick walls. Say so when that is the real fix.",
+        "Keep nodes out of cupboards and off the floor. One central node plus wired points often beats many cheap boosters."
+      ],
+      "worldwide_keywords": [
+        "mesh vs access point",
+        "why wifi drops through walls",
+        "does ethernet backhaul help"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "tv-wall-mounting",
+      "name": "TV wall mounting and hidden cables",
+      "url": "https://adicommunications.co.uk/tv-wall-mounting/",
+      "price": "From £89.99 + VAT for 43 to 98 inch screens",
+      "keywords": {
+        "primary": [
+          "tv wall mounting yorkshire",
+          "tv wall mount installer",
+          "tv installation service",
+          "hide tv cables",
+          "tv wall mounting cost uk"
+        ],
+        "secondary": [
+          "tv above fireplace",
+          "85 inch tv wall mount",
+          "plasterboard tv mount",
+          "sky glass wall mount",
+          "vesa mount installation",
+          "in wall cable concealment",
+          "snap toggle anchors"
+        ],
+        "questions": [
+          "can you mount a tv on plasterboard",
+          "is it safe to mount a tv above a fireplace",
+          "how much to wall mount a tv uk",
+          "can tv cables be hidden in the wall",
+          "what size tv for a wall",
+          "can you mount a sky glass tv"
+        ]
+      },
+      "shots": [
+        "TV on the floor before",
+        "Wall scanned for cables and studs",
+        "SnapToggle anchor test or bracket level",
+        "Bracket fixed, spirit level shot",
+        "Cables fed through wall cavity",
+        "Brushed cable plate close-up",
+        "TV lifted on to bracket",
+        "Finished wall with no wires, TV on"
+      ],
+      "films": [
+        {
+          "title": "Wall-Mounted TV With 0 Wires Showing",
+          "hook": "Your wall-mounted TV can have 0 wires showing. Here is what goes inside the wall before the plaster goes back.",
+          "thumb": "HIDDEN CAVITY",
+          "shots": [
+            "tv on floor",
+            "wall cut for cables",
+            "bracket and anchors",
+            "cables pulled through",
+            "finished view"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Can a TV hang on plasterboard?",
+          "title": "Can You Mount a TV on Plasterboard? 120kg Test",
+          "hook": "Can your 85 inch TV hang on plasterboard, or will it fail? Here is how 1 anchor holds 120kg.",
+          "thumb": "HOLLOW WALL"
+        },
+        {
+          "q": "Is a TV safe above a fireplace?",
+          "title": "Is a TV Above a Fireplace Safe? 3 Heat Rules",
+          "hook": "Is your TV above a fireplace too hot? Here is why heat can make it die before 5 years.",
+          "thumb": "TOO HOT?"
+        }
+      ],
+      "animation": {
+        "title": "What Holds an 85 Inch TV to Plasterboard",
+        "hook": "Your 85 inch TV hangs on plasterboard. Here is why 1 wrong anchor can fail at 120kg.",
+        "thumb": "STEEL ANCHOR",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a large TV on a hollow plasterboard wall with a cutaway showing the empty cavity",
+            "line": "Plasterboard is hollow. A normal screw only holds a few kilos before it pulls out.",
+            "text": "HOLLOW WALL"
+          },
+          {
+            "visual": "Flat vector illustration of a SnapToggle steel anchor opening behind the plasterboard",
+            "line": "A steel anchor opens behind the board and spreads the load across a wide area. The best ones hold over 120 kilos.",
+            "text": "120 KG"
+          },
+          {
+            "visual": "Flat vector illustration of HDMI and power cables running inside the wall cavity to a flush plate",
+            "line": "The cables drop through the cavity to a brush plate behind the TV. Nothing shows on the wall.",
+            "text": "NO WIRES"
+          },
+          {
+            "visual": "Flat vector illustration of an engineer with a spirit level fixing a bracket, TV waiting below",
+            "line": "Get the bracket level on solid fixings and the TV sits flush for years.",
+            "text": "LEVEL"
+          },
+          {
+            "visual": "Flat vector illustration of a finished living room with a wall-mounted TV and the ADI Communications van outside",
+            "line": "ADI Communications fits TVs up to 100 inches and hides every cable. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "TV Wall Mounting 2026: 4 Wall Types and Hidden Cables",
+        "hook": "Your TV wall mount can fail if it uses the wrong fixing. Here are the 4 wall types and how to choose.",
+        "outline": [
+          "Bracket types for 32 to 100 inch screens: fixed, tilt and cantilever",
+          "Plasterboard, timber stud and masonry: the right fixing for each",
+          "TV above a fireplace: clearance, heat and viewing height",
+          "Hiding power and HDMI in the wall, and adding a socket behind the TV",
+          "Sky Glass, OLED gallery screens and anti-tip safety"
+        ],
+        "thumb": "RIGHT FIXING"
+      },
+      "field_notes": [
+        "Find the studs or use the right fixings for brick or plasterboard before quoting. The wall type decides the bracket.",
+        "Check where the sockets and HDMI cables go first. Hidden cables need a route planned before the TV goes up.",
+        "Test the TV on and off the bracket, and make sure the ports stay reachable."
+      ],
+      "worldwide_keywords": [
+        "how to find a stud without damage",
+        "how to hide tv cables",
+        "bracket for plasterboard wall"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "tv-aerials",
+      "name": "Digital TV aerial installation and repair",
+      "url": "https://adicommunications.co.uk/tv-aerial-installation/",
+      "price": "From £129 + VAT fitted",
+      "keywords": {
+        "primary": [
+          "tv aerial installation yorkshire",
+          "aerial repair near me",
+          "freeview aerial installation",
+          "tv aerial installer leeds",
+          "digital aerial fitting"
+        ],
+        "secondary": [
+          "tv picture breaking up",
+          "4g 5g aerial filter",
+          "emley moor transmitter",
+          "storm damaged aerial",
+          "multi room tv aerial",
+          "freesat aerial",
+          "tv aerial cost uk"
+        ],
+        "questions": [
+          "why does my freeview picture break up",
+          "how much does a new aerial cost uk",
+          "why do i need a 4g filter on my aerial",
+          "aerial or satellite which is better",
+          "why have i lost bbc channels",
+          "can a storm damage my aerial"
+        ]
+      },
+      "shots": [
+        "Old aerial on the roof",
+        "Signal meter reading before",
+        "New aerial on the mast",
+        "4G filter fitted close-up",
+        "Signal meter reading after",
+        "Living room TV showing clear channels",
+        "Roof before and after",
+        "Customer switching channels"
+      ],
+      "films": [
+        {
+          "title": "TV Picture Breaks Up at 9pm Every Night: The Roof Fault",
+          "hook": "Your TV breaks up at 9pm every night. Here is why the fault is on the roof and how to stop it.",
+          "thumb": "AERIAL ALIGNMENT",
+          "shots": [
+            "glitching TV",
+            "roof aerial",
+            "signal meter",
+            "new aerial",
+            "clear picture"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does Freeview pixelate?",
+          "title": "Why Freeview Pixelates: 5 Causes and How to Find Yours",
+          "hook": "Why does your Freeview picture pixelate? Here are 5 faults that cost you channels.",
+          "thumb": "SIGNAL METER"
+        },
+        {
+          "q": "What is a 4G filter for?",
+          "title": "Why a £10 4G Filter Fixes Freeview in Most Towns",
+          "hook": "Why does your TV lose BBC channels in town? Here is how a £10 4G filter stops it.",
+          "thumb": "MOBILE MAST"
+        }
+      ],
+      "animation": {
+        "title": "Why a 2 Degree Shift Ruins Your TV Aerial",
+        "hook": "Your TV aerial can lose half its channels from a 2 degree shift. Here is why a storm does it.",
+        "thumb": "STORM DAMAGE",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a TV aerial on a Yorkshire roof with wind lines and rain",
+            "line": "Digital TV is less forgiving than old analogue. A small move in the aerial can drop whole channels.",
+            "text": "WIND"
+          },
+          {
+            "visual": "Flat vector illustration of a roof mast with a bracket close-up and a red tilt arrow",
+            "line": "Wind works the bracket loose over years. Two degrees off and the signal falls below what your TV needs.",
+            "text": "2 DEGREES"
+          },
+          {
+            "visual": "Flat vector illustration of water getting into a coax connector on the aerial",
+            "line": "Rain also gets into old connectors. Water in the coax is the second biggest cause of pixelation.",
+            "text": "WATER"
+          },
+          {
+            "visual": "Flat vector illustration of a signal meter showing weak and strong readings next to a 4G filter",
+            "line": "We check the signal at the mast, fit a 4G filter and align to Emley Moor properly.",
+            "text": "METER"
+          },
+          {
+            "visual": "Flat vector illustration of a family watching clear TV and the ADI Communications van outside",
+            "line": "ADI Communications repairs and fits aerials across Yorkshire. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "TV Aerial Guide 2026: Pixelation and 4G Filters",
+        "hook": "Your Freeview picture can fail for 5 reasons. Here is how to find the fault before you pay for a new TV.",
+        "outline": [
+          "The five real causes of pixelation and how each one shows up",
+          "Why 4G and 5G masts interfere with Freeview and where the filter goes",
+          "Emley Moor and local relays: alignment, grouping and signal meters",
+          "Storm damage, loose masts and when a repair beats a replacement",
+          "Multi-room, Freesat and aerial vs satellite"
+        ],
+        "thumb": "FIND THE FAULT"
+      },
+      "field_notes": [
+        "Test the signal at the aerial and at the wall socket. A bad socket or cable fails a good aerial.",
+        "Use a meter reading before and after, and check the aerial points at the right transmitter for the address.",
+        "Water in the coaxial cable and loose clips cause most slow faults. Replace old cable when the meter shows it."
+      ],
+      "worldwide_keywords": [
+        "why is my tv signal breaking up",
+        "how does a tv aerial work",
+        "aerial pointing at transmitter"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "european-satellite",
+      "name": "Freesat and European satellite dishes",
+      "url": "https://adicommunications.co.uk/european-satellite-installation/",
+      "price": "Survey and quote by phone (dish and fit priced per job)",
+      "keywords": {
+        "primary": [
+          "polish satellite dish installation",
+          "european satellite installation",
+          "hotbird dish installer",
+          "astra satellite dish",
+          "freesat 4k installation",
+          "foreign satellite channels uk"
+        ],
+        "secondary": [
+          "german tv uk satellite",
+          "polish tv uk dish",
+          "motorised satellite dish",
+          "multi lnb bracket",
+          "freesat dish alignment",
+          "cyfrowy polsat uk",
+          "tivusat uk"
+        ],
+        "questions": [
+          "how to get polish tv in the uk",
+          "what dish for hotbird 13e",
+          "can i get german tv in yorkshire",
+          "freesat vs freeview",
+          "how to get two satellites on one dish"
+        ]
+      },
+      "shots": [
+        "Dish box and receiver on the floor",
+        "Wall or chimney bracket fitted",
+        "Dish aligned with the spectrum meter",
+        "Channel list on screen in Polish or German",
+        "Multi-LNB arm close-up",
+        "Customer watching their home channel",
+        "Finished dish on the house",
+        "Signal reading on the meter"
+      ],
+      "films": [
+        {
+          "title": "Polish TV in Yorkshire: Tuning One Dish to Hotbird",
+          "hook": "Your Polish TV can work in Yorkshire with one 80cm dish. Here is how Hotbird is tuned before winter.",
+          "thumb": "13 EAST",
+          "shots": [
+            "dish on wall",
+            "meter alignment",
+            "Polish channels on TV",
+            "customer smiling",
+            "finished dish"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "How do I get Polish TV in the UK?",
+          "title": "How to Get Polish TV in the UK: Dish and Decoder",
+          "hook": "How do you watch Polish TV in the UK? Here are the 2 things you need and what they cost.",
+          "thumb": "2 THINGS"
+        },
+        {
+          "q": "Freesat or Freeview?",
+          "title": "Freesat vs Freeview: 1 Gives You More Channels",
+          "hook": "Why choose Freesat or Freeview for your house? Here is which gives more channels without a monthly cost.",
+          "thumb": "DISH OR AERIAL"
+        }
+      ],
+      "animation": {
+        "title": "1 Dish, 2 Satellites: How Multi-LNB Works",
+        "hook": "Your one dish can catch 2 satellites 6 degrees apart. Here is why a multi-LNB bracket stops you buying a second dish.",
+        "thumb": "HOTBIRD + ASTRA",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of two satellites in space above Earth with a large dish below",
+            "line": "Hotbird at 13 degrees east carries Polish and Italian channels. Astra at 19.2 east carries German and Austrian channels.",
+            "text": "13E + 19.2E"
+          },
+          {
+            "visual": "Flat vector illustration of a satellite dish with two LNB receivers on a bracket arm",
+            "line": "A multi-LNB arm holds two receivers slightly apart. Each one looks at a different satellite.",
+            "text": "MULTI LNB"
+          },
+          {
+            "visual": "Flat vector illustration of a DiSEqC switch box connecting two cables and a receiver",
+            "line": "A small switch joins both cables. Your receiver switches between the satellites with one button.",
+            "text": "ONE REMOTE"
+          },
+          {
+            "visual": "Flat vector illustration of a spectrum analyser showing a locked signal and a clean aligned dish",
+            "line": "The hard part is alignment. A few millimetres off and you lose the channels.",
+            "text": "ALIGNMENT"
+          },
+          {
+            "visual": "Flat vector illustration of an engineer on a ladder tuning a dish with the ADI Communications van below",
+            "line": "ADI Communications tunes Hotbird, Astra and motorised dishes. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Polish and German Satellite TV in the UK: 2026 Guide",
+        "hook": "Your Polish or German TV can fail in the UK without the right dish. Here is what you need in 2026 before you pay.",
+        "outline": [
+          "Hotbird 13E and Astra 19.2E: which channels are free and which need a card",
+          "Dish size, LNB choice and alignment for northern England",
+          "Single, multi-LNB and motorised systems compared",
+          "Decoders and CAM modules for Polsat, Tivusat and German channels",
+          "Common faults and how a professional alignment fixes them"
+        ],
+        "thumb": "HOTBIRD GUIDE"
+      },
+      "field_notes": [
+        "Check the mounting surface and line of sight before quoting. Dish size and a stable bracket decide the picture in rain.",
+        "Test the meter reading at the dish and at each socket. Waterproof connectors and drip loops matter outside.",
+        "Ask which satellites or channels the customer needs. Freesat and European channels can need different dish sizes."
+      ],
+      "worldwide_keywords": [
+        "freesat vs satellite dish",
+        "why satellite picture breaks up in rain",
+        "how to tell if lnb is faulty"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "communal-tv",
+      "name": "Communal TV and IRS systems for blocks",
+      "url": "https://adicommunications.co.uk/communal-aerial-installation/",
+      "price": "From £145 + VAT for a B2B survey or fix",
+      "keywords": {
+        "primary": [
+          "communal aerial installation",
+          "irs system installation",
+          "block management tv system",
+          "matv installation",
+          "apartment block aerial"
+        ],
+        "secondary": [
+          "flats tv aerial",
+          "dscr multiswitch",
+          "communal satellite system",
+          "bs en 60728",
+          "landlord tv aerial",
+          "managing agent aerial",
+          "irs tv system repair"
+        ],
+        "questions": [
+          "who is responsible for the tv aerial in a block of flats",
+          "what is an irs system",
+          "how much does a communal aerial cost",
+          "do communal tv systems need power",
+          "why do flats lose tv channels",
+          "sky q communal system"
+        ]
+      },
+      "shots": [
+        "Roof with master aerials and dishes",
+        "Riser cupboard with multiswitches and cables",
+        "Rack labelled neatly",
+        "Wall socket in a flat showing full signal",
+        "Tenant showing TV channels",
+        "Meter reading at the socket",
+        "Block exterior with the van",
+        "Managing agent interview"
+      ],
+      "films": [
+        {
+          "title": "40 Flats, One Roof: Communal TV That Works",
+          "hook": "Your block of 40 flats can share one dish and one aerial. Here is how every tenant gets Sky Q and saves the cost of 40 dishes.",
+          "thumb": "SHARED DISH",
+          "shots": [
+            "block exterior",
+            "roof aerials",
+            "multiswitch rack",
+            "flat socket test",
+            "tenant watching TV"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Who fixes the TV aerial in blocks of flats?",
+          "title": "Who Pays to Fix a Communal Aerial? 1 Clear Rule",
+          "hook": "Your flat has 0 TV signal. Here is what the lease says about who pays the cost.",
+          "thumb": "ROOF FAULT"
+        },
+        {
+          "q": "What is an IRS system?",
+          "title": "IRS TV System: Why Your Block of 40 Flats Needs 1",
+          "hook": "What is an IRS system and why does your block of flats need one? Here is how it can stop 40 separate aerials.",
+          "thumb": "ONE ROOF"
+        }
+      ],
+      "animation": {
+        "title": "How 1 Dish Serves 40 Flats in One Block",
+        "hook": "How does your 1 dish feed 40 flats? Here is why a multiswitch can fail at the top floor and how we fix it.",
+        "thumb": "MULTISWITCH",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of an apartment block with one aerial and one dish on the roof",
+            "line": "A block of flats does not need forty aerials. It needs one master aerial and one dish on the roof.",
+            "text": "ONE ROOF"
+          },
+          {
+            "visual": "Flat vector illustration of a multiswitch box in a riser cupboard splitting signals down a riser",
+            "line": "The signals travel down a riser to a multiswitch. It splits them into separate feeds for every flat.",
+            "text": "MULTISWITCH"
+          },
+          {
+            "visual": "Flat vector illustration of a cutaway of four flats each with its own wall socket and TV",
+            "line": "Each flat gets its own socket for Freeview, Freesat or Sky Q, with no interference between them.",
+            "text": "EVERY FLAT"
+          },
+          {
+            "visual": "Flat vector illustration of a meter testing a wall socket and a neat labelled rack",
+            "line": "We balance the signal so every socket reads clean, from the top floor to the bottom.",
+            "text": "BALANCED"
+          },
+          {
+            "visual": "Flat vector illustration of an engineer in the riser cupboard with the ADI Communications van outside",
+            "line": "ADI Communications designs, fits and repairs IRS systems for landlords and managing agents. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Communal TV Systems for Flats: IRS and MATV Guide 2026",
+        "hook": "Your block of flats can lose TV for 6 reasons. Here is what landlords must fix in 2026 to stop complaints.",
+        "outline": [
+          "Single dish vs IRS vs MATV: what each system does for a block",
+          "Sky Q, dSCR multiswitches and satellite distribution to every flat",
+          "Riser design, signal balancing and BS EN 60728",
+          "Legal duties: leasehold, health and safety, and planned works",
+          "Fault finding, service contracts and typical B2B costs"
+        ],
+        "thumb": "BLOCK MANAGERS"
+      },
+      "field_notes": [
+        "Walk the whole building, not one flat. A communal (IRS) fault can be one outlet, one riser or the headend.",
+        "Check the headend and distribution amplifiers before promising a fix. Mark outlet numbers on the plan.",
+        "For blocks of flats, confirm access arrangements and the managing agent before work starts."
+      ],
+      "worldwide_keywords": [
+        "communal tv system explained",
+        "why is my flat tv signal weak",
+        "headend tv distribution"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "cable-repairs",
+      "name": "Cut cable repair and precision jointing",
+      "url": "https://adicommunications.co.uk/cable-repairs/",
+      "price": "Same-day emergency repair, priced per job",
+      "keywords": {
+        "primary": [
+          "cut cable repair",
+          "cable jointing service",
+          "severed cctv cable repair",
+          "ethernet cable repair yorkshire",
+          "outdoor cable splicing"
+        ],
+        "secondary": [
+          "cut coax cable repair",
+          "swa cable joint",
+          "same day cable repair",
+          "tdr fault finding",
+          "ip68 gel joint",
+          "cut fibre cable repair",
+          "digger cut cable repair"
+        ],
+        "questions": [
+          "can a cut ethernet cable be repaired",
+          "can you join coax cable outside",
+          "how to find a break in an underground cable",
+          "do i need a full rewire after a cut cable",
+          "how long does a cable joint take"
+        ]
+      },
+      "shots": [
+        "Severed cable close-up with digger or spade nearby",
+        "TDR meter showing distance to the fault",
+        "Cut back and preparation of both cable ends",
+        "IDC gel joint or IP68 enclosure being made",
+        "Testing link speed after the joint",
+        "CCTV or TV back on screen",
+        "Finished outdoor joint tucked in a chamber",
+        "Customer relieved, van outside"
+      ],
+      "films": [
+        {
+          "title": "1 Digger Cut This Data Cable: Fixed Without a Re-Wire",
+          "hook": "Your garden cable was cut by a digger. Here is how we saved you the cost of a full rewire in 1 visit.",
+          "thumb": "GEL JOINT",
+          "shots": [
+            "cut cable",
+            "TDR meter",
+            "joint preparation",
+            "gel joint",
+            "speed test"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Can a cut Ethernet cable be repaired?",
+          "title": "Can You Repair a Cut Ethernet Cable? 10-Year Fix",
+          "hook": "Can you repair a cut Ethernet cable, or will it fail outdoors? Here is what survives 10 winters.",
+          "thumb": "PROPER JOINT"
+        },
+        {
+          "q": "How do you find an underground cable break?",
+          "title": "How a 2 Second Test Finds a Buried Cable Break",
+          "hook": "Your cable is buried under the lawn. Here is how a 2 second pulse finds the break before you dig.",
+          "thumb": "TDR METER"
+        }
+      ],
+      "animation": {
+        "title": "Cut Cable? Why 1 Joint Beats a Full Rewire",
+        "hook": "Your data cable was cut by accident. Here is how 1 joint saves you the cost of a full rewire.",
+        "thumb": "IP68 SPLICE",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a spade cutting through a buried outdoor data cable next to a garden office",
+            "line": "It happens all the time. A spade or a digger cuts one cable to the garden office.",
+            "text": "CUT"
+          },
+          {
+            "visual": "Flat vector illustration of a TDR meter showing a distance reading to the break",
+            "line": "We connect a fault finder. It sends a pulse down the cable and measures the echo to find the break.",
+            "text": "LOCATE"
+          },
+          {
+            "visual": "Flat vector illustration of two cable ends being prepared and joined in a gel-filled enclosure",
+            "line": "The damaged section is cut back, and both ends are joined with a proper splice. No twists, no tape.",
+            "text": "SPLICE"
+          },
+          {
+            "visual": "Flat vector illustration of an IP68 waterproof gel box buried in a chamber and a Fluke tester passing",
+            "line": "The joint sits in a waterproof box rated for outdoor burial. A tester confirms full speed.",
+            "text": "IP68 + TEST"
+          },
+          {
+            "visual": "Flat vector illustration of an engineer in a van holding a joint box",
+            "line": "ADI Communications repairs cut data, CCTV and TV cables, often the same day. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Cut Cable Repair: 4 Steps for Coax and Ethernet",
+        "hook": "Your cut coax or Ethernet cable can cost far less than a rewire. Here are the 4 steps and how to test it.",
+        "outline": [
+          "Why a cut cable rarely means a full rewire",
+          "How TDR and tone generators find the exact break",
+          "Coax, Cat6 and SWA joints: the right parts for each",
+          "Waterproofing: IP68 gel boxes vs resin joints",
+          "Testing and certifying the repaired link"
+        ],
+        "thumb": "DONE RIGHT"
+      },
+      "field_notes": [
+        "Find the break first. A time-domain reflectometer (TDR) reading shows how far along the cable the fault is before digging.",
+        "Repair with proper joints or replace the run. Gel-filled connectors make a permanent joint where tape fails.",
+        "Test the line before covering it up. Check both the speed and whether anything else on the run is affected."
+      ],
+      "worldwide_keywords": [
+        "how to find a broken cable underground",
+        "cable joint or replace",
+        "tdr cable fault finding"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "telephone-engineer",
+      "name": "Telephone engineer and master socket work",
+      "url": "https://adicommunications.co.uk/telephone-engineer-leeds/",
+      "price": "From £79 + VAT",
+      "keywords": {
+        "primary": [
+          "telephone engineer yorkshire",
+          "master socket relocation",
+          "openreach master socket installation",
+          "telephone line repair",
+          "broadband fault engineer"
+        ],
+        "secondary": [
+          "nte5c master socket",
+          "phone socket installation",
+          "filtered faceplate",
+          "line noise fix",
+          "move phone socket",
+          "internal phone wiring repair"
+        ],
+        "questions": [
+          "can i move my master socket",
+          "why does my broadband drop when it rains",
+          "master socket vs extension socket",
+          "who fixes internal phone wiring",
+          "why is my landline noisy",
+          "do i need a filter on every socket"
+        ]
+      },
+      "shots": [
+        "Old master socket on the wall",
+        "Screwdriver opening the faceplate",
+        "New NTE5C socket and filtered faceplate fitted",
+        "Cable routed neatly under skirting",
+        "Broadband speed and stability test on a laptop",
+        "Quiet line test on a phone",
+        "Before and after wall",
+        "Router lights steady"
+      ],
+      "films": [
+        {
+          "title": "Broadband Drops in Rain? 1 Wall Box Causes It",
+          "hook": "Your broadband drops every time it rains. Here is why 1 wall box is to blame and how to stop it.",
+          "thumb": "CORRODED WIRE",
+          "shots": [
+            "dropping router",
+            "open master socket",
+            "corroded wire",
+            "new socket",
+            "steady speed test"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Can I move my master socket?",
+          "title": "Can You Move a Master Socket? 2026 UK Rules",
+          "hook": "Can you move your master socket, or will it fail? Here is what UK rules allow in 2026.",
+          "thumb": "NEW LOCATION"
+        },
+        {
+          "q": "Master socket or extension?",
+          "title": "Master Socket vs Extension: 1 Socket Slows You Down",
+          "hook": "Why is your broadband slower upstairs? Here is how 1 extra phone socket costs you speed.",
+          "thumb": "HALF SPEED"
+        }
+      ],
+      "animation": {
+        "title": "Why 1 Extension Socket Slows Your Broadband",
+        "hook": "Why is your broadband half the speed at the extension socket? Here is the 1 cable fault that costs you.",
+        "thumb": "MASTER vs EXT",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a master socket on a hallway wall with a router plugged in",
+            "line": "Your broadband arrives at one point in the house. That is the master socket.",
+            "text": "MASTER"
+          },
+          {
+            "visual": "Flat vector illustration of a long extension cable running up stairs to a second socket with a router",
+            "line": "Thin extension cable adds length and picks up interference. Plug your router in up there and the signal suffers.",
+            "text": "EXTENSION"
+          },
+          {
+            "visual": "Flat vector illustration of a laptop speed test dropping from fast to slow next to the two sockets",
+            "line": "That is why the speed test in the back bedroom looks so bad compared with the hallway.",
+            "text": "HALF SPEED"
+          },
+          {
+            "visual": "Flat vector illustration of an NTE5C filtered faceplate being fitted and neat cabling",
+            "line": "A proper filtered master socket and a short data extension keeps the signal clean.",
+            "text": "FILTERED"
+          },
+          {
+            "visual": "Flat vector illustration of an ADI Communications engineer testing a socket with a meter",
+            "line": "ADI Communications repairs and moves phone sockets and fixes line faults. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Home Phone and Broadband Wiring Guide 2026",
+        "hook": "Your broadband can fail for 5 reasons inside your own house. Here is what to check in 2026 before you call.",
+        "outline": [
+          "Master socket, NTE5C and filtered faceplate: what each part does",
+          "Extension wiring mistakes that slow down VDSL and fibre broadband",
+          "Noisy lines, water damage and how weather causes dropouts",
+          "When the fault is inside your house and when it is the network",
+          "Moving sockets, tidying cables and testing the line"
+        ],
+        "thumb": "CHECK THIS FIRST"
+      },
+      "field_notes": [
+        "Test at the master socket first. The fault is often inside the customer's own wiring or equipment, not on the network.",
+        "Check broadband and phone together. A filter or extension left on the line can cause slow speed or noise.",
+        "Keep wiring tidy and label extensions so the customer or next engineer can find a fault."
+      ],
+      "worldwide_keywords": [
+        "master socket fault finding",
+        "why is my landline noisy",
+        "broadband filter fault"
+      ],
+      "service_area_only": false
+    },
+    {
+      "slug": "video-doorbells",
+      "name": "Video doorbell installation",
+      "url": "https://adicommunications.co.uk/video-doorbell-installation/",
+      "price": "From £85 + VAT fitted",
+      "keywords": {
+        "primary": [
+          "video doorbell installation",
+          "ring doorbell installer",
+          "wired video doorbell fitting",
+          "smart doorbell transformer"
+        ],
+        "secondary": [
+          "ring doorbell chime wiring",
+          "doorbell transformer replacement",
+          "eufy doorbell install",
+          "reolink doorbell",
+          "hardwire ring doorbell",
+          "doorbell not charging",
+          "best video doorbell uk"
+        ],
+        "questions": [
+          "why does my doorbell keep losing charge",
+          "can i hardwire a ring doorbell",
+          "do i need a transformer for a video doorbell",
+          "what is the best wired doorbell uk",
+          "why does my doorbell chime not ring"
+        ]
+      },
+      "shots": [
+        "Old doorbell button on the door frame",
+        "Transformer or chime cover",
+        "Voltage check with a meter",
+        "Doorbell bracket fitted",
+        "Wiring hidden in the frame",
+        "App live view on the phone",
+        "Chime ringing inside",
+        "Owner walking up to the door"
+      ],
+      "films": [
+        {
+          "title": "Wired Video Doorbell With 0 Battery to Charge",
+          "hook": "Your video doorbell can run with 0 battery to charge. Here is why the wire you already have never dies.",
+          "thumb": "ALWAYS ON",
+          "shots": [
+            "old battery doorbell",
+            "meter reading",
+            "bracket and wiring",
+            "app view",
+            "chime rings"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does my doorbell keep dying?",
+          "title": "Why Your Video Doorbell Loses Charge: 1 Wiring Fault",
+          "hook": "Why does your video doorbell keep dying? Here is how 1 wiring mistake makes it die by 6pm.",
+          "thumb": "DIES AGAIN"
+        },
+        {
+          "q": "Do I need a doorbell transformer?",
+          "title": "Video Doorbell Transformer: 8 to 24 Volt Check",
+          "hook": "Do you need a transformer for a video doorbell? Here is what 8 to 24 volt power can stop going wrong.",
+          "thumb": "WIRED OR NOT"
+        }
+      ],
+      "animation": {
+        "title": "Why 1 Wire Beats a Battery Doorbell",
+        "hook": "Your battery doorbell can die at the worst moment. Here is how 1 wire stops that for good.",
+        "thumb": "NO CHARGING",
+        "scenes": [
+          {
+            "visual": "Flat vector illustration of a battery video doorbell with a red low-battery warning on a phone",
+            "line": "Battery doorbells are easy to stick on a wall. Then the cold comes, and the battery drains fast.",
+            "text": "LOW BATTERY"
+          },
+          {
+            "visual": "Flat vector illustration of a doorbell transformer and chime box beside a fuse board",
+            "line": "Most UK houses already have a doorbell transformer. It supplies low voltage to the old chime.",
+            "text": "TRANSFORMER"
+          },
+          {
+            "visual": "Flat vector illustration of a doorbell wired to the transformer with a neat cable along the door frame",
+            "line": "A wired doorbell uses that power. It never needs charging and keeps recording all night.",
+            "text": "ALWAYS ON"
+          },
+          {
+            "visual": "Flat vector illustration of a chime ringing inside and a phone showing a live door view",
+            "line": "It also rings your indoor chime, not just your phone. Guests hear it.",
+            "text": "CHIME + PHONE"
+          },
+          {
+            "visual": "Flat vector illustration of an engineer fitting a doorbell with the ADI Communications van outside",
+            "line": "ADI Communications fits wired and battery doorbells, including the transformer. Call or text Gary on 07860 244 274.",
+            "text": "ADI"
+          }
+        ]
+      },
+      "long": {
+        "title": "Video Doorbell Guide 2026: Wired vs Battery",
+        "hook": "Your video doorbell can fail in winter if it is wired wrong. Here is why 3 checks stop a dead battery before winter.",
+        "outline": [
+          "Wired or battery: running costs, reliability and cold weather",
+          "Transformers, chimes and voltage: what your doorbell needs",
+          "Ring, Eufy and Reolink: which suits brick, frame and porch",
+          "Wiring without ugly trunking, and where to put the transformer",
+          "Wi-Fi signal at the front door and storage options"
+        ],
+        "thumb": "TRANSFORMER FIRST"
+      },
+      "field_notes": [
+        "Before quoting, check Wi-Fi at the door, the chime position and where the transformer or battery goes.",
+        "Test the camera in daylight and at night, and show the customer how to answer on the phone before leaving.",
+        "Point the camera at the visitor and the parcel path, not the neighbour's door. Check the field of view first."
+      ],
+      "worldwide_keywords": [
+        "why video doorbell wifi drops",
+        "doorbell camera field of view",
+        "wired vs battery doorbell"
+      ],
+      "service_area_only": false
+    }
+  ],
+  "coverage": {
+    "service_area_counties": [
+      "Yorkshire (North, South, West and East Riding)",
+      "Lancashire",
+      "Greater Manchester",
+      "Cheshire",
+      "Humberside",
+      "Lincolnshire",
+      "Nottinghamshire",
+      "Teesside (North Yorkshire and County Durham)"
+    ],
+    "service_area_towns": [
+      "Leeds",
+      "Bradford",
+      "Wakefield",
+      "Huddersfield",
+      "Halifax",
+      "York",
+      "Harrogate",
+      "Sheffield",
+      "Doncaster",
+      "Rotherham",
+      "Barnsley",
+      "Hull",
+      "Grimsby",
+      "Scunthorpe",
+      "Keighley",
+      "Skipton",
+      "Dewsbury",
+      "Pontefract",
+      "Castleford",
+      "Chesterfield",
+      "Manchester",
+      "Bolton",
+      "Oldham",
+      "Stockport",
+      "Wigan",
+      "Preston",
+      "Blackburn",
+      "Burnley",
+      "Blackpool",
+      "Warrington",
+      "Chester",
+      "Crewe",
+      "Macclesfield",
+      "Lincoln",
+      "Nottingham",
+      "Derby",
+      "Middlesbrough",
+      "Darlington",
+      "Durham",
+      "Newcastle",
+      "Sunderland"
+    ],
+    "uk_counties": [
+      "Bedfordshire",
+      "Berkshire",
+      "Bristol",
+      "Buckinghamshire",
+      "Cambridgeshire",
+      "Cheshire",
+      "City of London",
+      "Cornwall",
+      "Cumbria",
+      "Derbyshire",
+      "Devon",
+      "Dorset",
+      "County Durham",
+      "East Riding of Yorkshire",
+      "East Sussex",
+      "Essex",
+      "Gloucestershire",
+      "Greater London",
+      "Greater Manchester",
+      "Hampshire",
+      "Herefordshire",
+      "Hertfordshire",
+      "Isle of Wight",
+      "Kent",
+      "Lancashire",
+      "Leicestershire",
+      "Lincolnshire",
+      "Merseyside",
+      "Norfolk",
+      "Northamptonshire",
+      "Northumberland",
+      "North Yorkshire",
+      "Nottinghamshire",
+      "Oxfordshire",
+      "Rutland",
+      "Shropshire",
+      "Somerset",
+      "South Yorkshire",
+      "Staffordshire",
+      "Suffolk",
+      "Surrey",
+      "Tyne and Wear",
+      "Warwickshire",
+      "West Midlands",
+      "West Sussex",
+      "West Yorkshire",
+      "Wiltshire",
+      "Worcestershire",
+      "Blaenau Gwent",
+      "Bridgend",
+      "Caerphilly",
+      "Cardiff",
+      "Carmarthenshire",
+      "Ceredigion",
+      "Conwy",
+      "Denbighshire",
+      "Flintshire",
+      "Gwynedd",
+      "Isle of Anglesey",
+      "Merthyr Tydfil",
+      "Monmouthshire",
+      "Neath Port Talbot",
+      "Newport",
+      "Pembrokeshire",
+      "Powys",
+      "Rhondda Cynon Taf",
+      "Swansea",
+      "Torfaen",
+      "Vale of Glamorgan",
+      "Wrexham",
+      "Aberdeen City",
+      "Aberdeenshire",
+      "Angus",
+      "Argyll and Bute",
+      "Clackmannanshire",
+      "Dumfries and Galloway",
+      "Dundee City",
+      "East Ayrshire",
+      "East Dunbartonshire",
+      "East Lothian",
+      "East Renfrewshire",
+      "City of Edinburgh",
+      "Falkirk",
+      "Fife",
+      "Glasgow City",
+      "Highland",
+      "Inverclyde",
+      "Midlothian",
+      "Moray",
+      "Na h-Eileanan Siar",
+      "North Ayrshire",
+      "North Lanarkshire",
+      "Orkney Islands",
+      "Perth and Kinross",
+      "Renfrewshire",
+      "Scottish Borders",
+      "Shetland Islands",
+      "South Ayrshire",
+      "South Lanarkshire",
+      "Stirling",
+      "West Dunbartonshire",
+      "West Lothian",
+      "County Antrim",
+      "County Armagh",
+      "County Down",
+      "County Fermanagh",
+      "County Londonderry",
+      "County Tyrone"
+    ],
+    "uk_counties_note": "All 108 UK counties and council areas are here for keyword research and informational guides. ADI does not claim to install outside the service area. Use a service-area town or county in a title that offers a fitting service; other UK counties only for UK-wide guides (rules, prices, how-to) with no local claim.",
+    "worldwide_services": [
+      "cctv",
+      "starlink",
+      "ajax-alarm",
+      "fire-alarms",
+      "data-cabling",
+      "wifi",
+      "tv-wall-mounting",
+      "tv-aerials",
+      "european-satellite",
+      "communal-tv",
+      "cable-repairs",
+      "telephone-engineer",
+      "video-doorbells"
+    ],
+    "worldwide_rule": "Camera, satellite, alarm, cabling and Wi-Fi explainers that are not about an ADI site visit go worldwide: leave the location out of the title and keywords, for example 'Why is my CCTV black and white at night', and say in the description where ADI fits. A title that offers ADI's fitting service uses a service-area location only.",
+    "tech_watch_file": "channel/tech-watch.json"
+  }
+}

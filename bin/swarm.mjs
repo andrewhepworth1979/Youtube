@@ -9,7 +9,7 @@
  * Workers (the same roles live in openclaw/agents/ for OpenClaw or Codex hosts):
  *   @RetentionDoctor  runs ./yt learn, writes RETENTION_RULES.md from real rules
  *   @GapHunter        writes channel/TOPIC_QUEUE.json from ADI briefs + data/competitors.json
- *                     + data/comments.json (optional, collected with the research skills)
+ *                     + data/comments.json (optional) + channel/tech-watch.json (verified items only)
  *   @LongFormStudio   writes long-form production packs for the next long briefs
  *   @ShortsFactory    writes Short packs; --build makes one animation Short and gates it
  *   @ChannelArchitect writes the publish checklist, playlists and pinned questions
@@ -186,6 +186,23 @@ function gapHunter() {
     leads.push({ source: "viewer question", title: text.slice(0, 160), service: svc ? svc.slug : null, url: c.url || null, proof: `${c.video_title || c.source || "comment"}${c.url ? " · " + c.url : ""}` });
   }
 
+  // Tech watch (channel/tech-watch.json). Only verified items with an official source and evidence enter the queue.
+  const watchRaw = readJson(path.join(ROOT, "channel", "tech-watch.json"), null);
+  const watchItems = watchRaw && Array.isArray(watchRaw.items) ? watchRaw.items : [];
+  const watchNeedsCheck = [];
+  let watchVerified = 0;
+  for (const w of watchItems) {
+    const svc = services.some((x) => x.slug === w.service) ? w.service : null;
+    const official = typeof w.source_url === "string" && /^https?:\/\//.test(w.source_url);
+    const hasEvidence = w.evidence !== null && w.evidence !== undefined && String(w.evidence).trim() !== "";
+    if (w.verified === true && official && hasEvidence && svc) {
+      watchVerified++;
+      leads.push({ source: "tech watch", title: String(w.topic || "").trim(), service: svc, url: w.source_url, proof: `${w.source_url} · ${String(w.evidence).slice(0, 160)}`, angle: w.angle || "" });
+    } else {
+      watchNeedsCheck.push({ topic: w.topic || "(no topic)", service: svc, source_url: official ? w.source_url : null, reason: !svc ? "unknown service" : w.verified !== true ? "not verified" : !official ? "no official source_url" : "no evidence" });
+    }
+  }
+
   // Priority: matched real leads first, then the calendar order of ADI briefs.
   // Each queued item claims a different unbuilt brief, so two workers never get the same job.
   const queue = [];
@@ -200,7 +217,7 @@ function gapHunter() {
     if (b) claimed.add(b.id);
     queue.push({
       source: l.source, priority: "high", service: l.service, brief_id: b ? b.id : null,
-      format: b ? b.format : "talking-head", title: l.title, why: l.source === "competitor outlier" ? `${l.outlier_multiple}x outlier vs its channel median (last 14 days)` : "viewer question from comments", evidence: l.url || l.proof,
+      format: b ? b.format : "talking-head", title: l.title, why: l.source === "competitor outlier" ? `${l.outlier_multiple}x outlier vs its channel median (last 14 days)` : l.source === "tech watch" ? `verified tech watch item${l.angle ? ": " + l.angle : ""}` : "viewer question from comments", evidence: l.url || l.proof,
     });
   }
   const cal = adiCalendar(8);
@@ -215,13 +232,18 @@ function gapHunter() {
   out.data_status.calendar_slots = cal.length;
   if (!compRaw) out.warnings.push("No data/competitors.json. Add real outlier videos (title, views, channel_median_views or outlier_multiple, published, url) from the research skills; nothing invented.");
   if (!comRaw) out.warnings.push("No data/comments.json. Add real viewer comments/questions (text, video_title, url).");
+  if (watchNeedsCheck.length) out.warnings.push(`${watchNeedsCheck.length} tech-watch item(s) need a human check before they can enter the queue (verified, official source_url and evidence required).`);
 
+  const queued = queue.slice(0, 12);
+  const servicesInQueue = [...new Set(queued.map((q) => q.service))];
   const tq = {
     generated_at: new Date().toISOString(),
-    note: "Built by @GapHunter (./yt swarm). Only real inputs: ADI briefs, data/competitors.json, data/comments.json. Unmatched competitor/question leads need owner review before scripting.",
-    data_status: out.data_status,
-    queue: queue.slice(0, 12),
+    note: "Built by @GapHunter (./yt swarm). Only real inputs: ADI briefs, data/competitors.json, data/comments.json, and verified items from channel/tech-watch.json. Unmatched leads and unverified watch items need owner review before scripting.",
+    data_status: { ...out.data_status, tech_watch_file: !!watchRaw, tech_watch_items: watchItems.length, tech_watch_verified: watchVerified },
+    services_in_queue: servicesInQueue,
+    queue: queued,
     research_leads: leads.filter((l) => !l.service).slice(0, 10),
+    tech_watch_needs_check: watchNeedsCheck,
     warnings: out.warnings,
   };
   write(path.join(ROOT, "channel", "TOPIC_QUEUE.json"), JSON.stringify(tq, null, 2) + "\n");
@@ -229,8 +251,11 @@ function gapHunter() {
   out.queue_size = tq.queue.length;
   out.matched_leads = leads.filter((l) => l.service).length;
   out.unmatched_leads = tq.research_leads.length;
+  out.watch_verified = watchVerified;
+  out.watch_needs_check = watchNeedsCheck.length;
+  out.services_in_queue = servicesInQueue.length;
   out.next = tq.queue[0] ? `${tq.queue[0].brief_id || tq.queue[0].title} (${tq.queue[0].service})` : "none";
-  out.notes.push(`TOPIC_QUEUE.json written: ${tq.queue.length} queued, ${out.matched_leads} real lead(s) matched to a service, ${out.unmatched_leads} lead(s) need owner review.`);
+  out.notes.push(`TOPIC_QUEUE.json written: ${tq.queue.length} queued across ${servicesInQueue.length} service(s), ${out.matched_leads} real lead(s) matched, ${watchVerified} verified tech-watch item(s), ${watchNeedsCheck.length} watch item(s) need checking.`);
   return out;
 }
 
@@ -248,9 +273,15 @@ function packFor(b, format) {
     `- Title: ${b.title}`,
     `- Thumbnail text: ${b.thumb || "(set 2–4 words that do not repeat title words)"}`,
     ``,
-    `Read \`RETENTION_RULES.md\` first. This premise is the calendar brief unless the queue source says competitor outlier or viewer question; if a real lead drove it, keep the brief's hook rules and answer that exact question.`,
+    `Read \`RETENTION_RULES.md\` first. This premise is the calendar brief unless the queue source says competitor outlier, viewer question or tech watch; if a real lead drove it, keep the brief's hook rules and answer that exact question.`,
     ``,
   ];
+  if (b.worldwide_keywords && b.worldwide_keywords.length) {
+    lines.push(`## Worldwide search angle (no location in the title)`, ...b.worldwide_keywords.map((k) => `- ${k}`), `- Works worldwide: leave the town and county out of the title and keywords. The description still says where ADI fits (${b.service_name}; service area on adicommunications.co.uk).`, ``);
+  }
+  if (b.field_notes && b.field_notes.length) {
+    lines.push(`## Field notes (practical checks; confirm with Gary before stating any as fact)`, ...b.field_notes.map((n) => `- ${n}`), `- Never turn a field note into a statistic, review claim or warranty.`, ``);
+  }
   if (format === "animation") {
     lines.push(`## Scenes`, ...(b.scenes || []).map((s, i) => `${i + 1}. **${s.visual || s.title || "Scene " + (i + 1)}** — ${s.line || s.caption || ""}${s.caption && s.line ? ` (on-screen: ${s.caption})` : ""}`), ``);
     lines.push(`## Build`, "```bash", `./yt adi make ${b.id}`, `./yt gate <project>`, "```", "Stops before upload. Edit nothing in the brief unless a fact is wrong; confirm prices with Gary.", ``);
@@ -314,6 +345,7 @@ function shortsFactory(queue, shortsN, build) {
 function channelArchitect(queue, packs) {
   const out = { role: "ChannelArchitect", status: "ok", notes: [], warnings: [] };
   const plan = readJson(path.join(ROOT, "channel", "plan.json"), {});
+  const brand = (plan.channel && plan.channel.brand) || {};
   const log = readJson(path.join(ROOT, "PERFORMANCE_LOG.json"), { videos: [] }).videos || [];
   const awaiting = log.filter((v) => v.video_id && v.publish_state !== "checked");
   const packsAll = [...(packs.long || []), ...(packs.short || [])];
@@ -428,7 +460,7 @@ async function run() {
   console.log(`\nADI swarm run — ${TODAY} (${report.seconds}s) — draft only, nothing uploaded\n`);
   console.log(`@RetentionDoctor   ${retention.status}  rules: ${retention.baseline_rule_count ?? 0} baseline + ${retention.learned_rule_count ?? 0} learned → RETENTION_RULES.md`);
   if (retention.warnings.length) retention.warnings.forEach((w) => console.log(`    ! ${w}`));
-  console.log(`@GapHunter         ${gap.status}  queue: ${gap.queue_size ?? 0} items | real leads matched: ${gap.matched_leads ?? 0} | need owner review: ${gap.unmatched_leads ?? 0}`);
+  console.log(`@GapHunter         ${gap.status}  queue: ${gap.queue_size ?? 0} items across ${gap.services_in_queue ?? 0} service(s) | real leads matched: ${gap.matched_leads ?? 0} | tech watch verified: ${gap.watch_verified ?? 0}, to check: ${gap.watch_needs_check ?? 0} | need owner review: ${gap.unmatched_leads ?? 0}`);
   for (const w of gap.warnings) console.log(`    - ${w}`);
   console.log(`@LongFormStudio    ${long.status}  ${long.packs.length} pack(s)${long.packs.length ? ": " + long.packs.map((p) => p.brief_id).join(", ") : ""}`);
   console.log(`@ShortsFactory     ${short.status}  ${short.packs.length} pack(s)${short.packs.length ? ": " + short.packs.map((p) => p.brief_id).join(", ") : ""}${short.builds.length ? " | built: " + short.builds.map((b) => `${b.project} gate ${b.gate}`).join(", ") : ""}`);

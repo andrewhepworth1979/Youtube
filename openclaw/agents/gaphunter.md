@@ -37,5 +37,4 @@ Where the data comes from: the MIT research skills in `vendor/brain/youtube-rese
 - One service, one target page, one idea per video.
 - No mass-produced variants of the same premise. No "viral" claims.
 - Do not add a topic that needs a fact, price or review that is not on the site today.
-- A verified tech-watch lead is a reason to make a video, not proof of a date or spec. Quote the official source.
 - Never post, comment, email or scrape behind a login.

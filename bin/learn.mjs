@@ -30,6 +30,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 // ---------- helpers ----------
 const readJson = (p, fallback) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return fallback; } };
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 
 function parseCsv(text) {
@@ -59,7 +60,7 @@ function parseTranscript(text) {
   };
   for (const b of blocks) {
     const lines = b.split("\n").filter((l) => l.trim() !== "");
-    const tl = lines.find((l) => l.includes("-->") ); 
+    const tl = lines.find((l) => l.includes("-->"));
     if (!tl) continue;
     const [a, z] = tl.split("-->");
     const start = t(a), end = t(z);
@@ -156,21 +157,17 @@ function analyseAnalytics(file) {
   const avgs = rows.filter((r) => r.avg_view_pct !== null);
   const medianAv = avgs.length ? avgs.map((r) => r.avg_view_pct).sort((a, b) => a - b)[Math.floor(avgs.length / 2)] : null;
   const lowAv = medianAv !== null && avgs.length >= 3 ? avgs.filter((r) => r.avg_view_pct < medianAv * 0.8) : [];
-  return { file: path.relative(ROOT, file), source: "json", count: rows.length, ctr_median: median, avg_view_median: medianAv, weak_ctr: weak, strong_ctr: strong, low_av: lowAv, rows };
+  return { file: path.relative(ROOT, file), source: Array.isArray(data) ? "array" : data.source || "json", count: rows.length, ctr_median: median, avg_view_median: medianAv, weak_ctr: weak, strong_ctr: strong, low_av: lowAv, rows };
 }
 
 // ---------- local state: briefs, calendar, projects ----------
 function briefs() {
-  const adi = path.join(ROOT, "bin", "adi.mjs");
-  if (!fs.existsSync(adi)) return [];
-  const r = spawnSync(process.execPath, [adi, "briefs", "--json"], { cwd: ROOT, encoding: "utf8" });
+  const r = spawnSync(process.execPath, [path.join(ROOT, "bin", "adi.mjs"), "briefs", "--json"], { cwd: ROOT, encoding: "utf8" });
   if (r.status !== 0) return [];
   try { return JSON.parse(r.stdout); } catch { return []; }
 }
 function calendar(weeks) {
-  const adi = path.join(ROOT, "bin", "adi.mjs");
-  if (!fs.existsSync(adi)) return [];
-  const r = spawnSync(process.execPath, [adi, "calendar", "--weeks", String(weeks), "--json"], { cwd: ROOT, encoding: "utf8" });
+  const r = spawnSync(process.execPath, [path.join(ROOT, "bin", "adi.mjs"), "calendar", "--weeks", String(weeks), "--json"], { cwd: ROOT, encoding: "utf8" });
   if (r.status !== 0) return [];
   try { return JSON.parse(r.stdout); } catch { return []; }
 }
@@ -274,6 +271,8 @@ for (const slot of calendar(8)) {
   gaps.push({ date: slot.date, day: slot.day, id: slot.id, format: slot.format, service: slot.service, title: slot.title });
   if (gaps.length >= 8) break;
 }
+const serviceCounts = {};
+for (const b of allBriefs) serviceCounts[b.service] = (serviceCounts[b.service] || 0) + 1;
 const builtServices = new Set(projs.map((p) => (allBriefs.find((b) => norm(b.title) === norm(p.title)) || {}).service).filter(Boolean));
 
 // Write rules (dedupe against MEMORY.md even on a dry run)
@@ -307,7 +306,7 @@ if (rules.length) {
 
 // Report
 const next = [
-  gaps.length ? `Build the next unbuilt brief: ${gaps[0].id} (${gaps[0].format}, ${gaps[0].service}).` : "No calendar gaps from local files. If the ADI engine is not in this repo yet, it is pushed separately; add briefs in channel/adi-services.json.",
+  gaps.length ? `Build the next unbuilt brief: ${gaps[0].id} (${gaps[0].format}, ${gaps[0].service}).` : "All scheduled briefs are built. Add new services or angles in channel/adi-services.json.",
   "Run ./yt gate <project> on anything new before it moves forward.",
   "No fresh Google analytics in this run. Export a retention CSV from YouTube Studio and run ./yt learn --retention <file> (or connect Google with ./yt connect).",
 ];

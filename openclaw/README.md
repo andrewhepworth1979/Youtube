@@ -159,6 +159,14 @@ crontab -l
 - **rafaelgreca/multiagent-youtube** (MIT): LangGraph Shorts pipeline with ElevenLabs and OpenAI. Reference only; it needs paid keys, so it is not used.
 - **Agent hosts** (all optional): Hive (Apache 2.0) and Ruflo run parallel worker swarms. CopilotKit's OpenMuse is now **OpenFuse** (renamed 13 Nov 2026, MIT) and needs a CopilotKit Intelligence key. diggerhq/openmuse runs on OpenComputer, which is a paid service. None is needed for this setup: the five roles here run with `./yt swarm run` on the free VM or GitHub Actions.
 
+## Coverage and tech watch
+
+- `./yt adi coverage` prints the service area, the 41 service-area towns, all 108 UK counties and the worldwide rule.
+- A title that offers ADI's fitting service uses a service-area town or county only. Other UK counties are for UK-wide guides with no local claim. Camera, satellite, alarm, cabling and Wi-Fi explainers go worldwide: leave the location out of the title.
+- `channel/tech-watch.json` is the release watch list. @GapHunter adds an item to the topic queue only when it has `verified: true`, an official `source_url` and `evidence`. Unverified items stay in `tech_watch_needs_check` for a human to check. Never announce a release date or spec from a rumour.
+
+About the pasted `~/swarm.py`: this project does not use it. It puts an API key in the file, loops every 24 minutes up to 60 uploads a day, and auto-publishes to a live channel. Those three things are unsafe. The safe equivalent is `./yt swarm run` plus the cron in this folder: same five roles, draft only, keys in `.env`, and the owner approves each release.
+
 ## Safe volume (not 60 uploads a day)
 
 The pasted prompt asked for up to 60 uploads a day. This setup does not do that, for three reasons:
@@ -172,6 +180,6 @@ Safe plan in `SOUL.md`: 1 Short a day and 2–3 long guides a week at the start,
 ## If something breaks
 
 - `./yt doctor` shows what is missing.
-- Cron log: `tail -50 /opt/ytstack/logs/swarm.log`.
+- Cron log: `tail -50 /opt/ytstack/logs/learn.log`.
 - OpenClaw: `openclaw gateway status`, then `openclaw dashboard`.
 - Never paste keys or tokens into chat. Use `.env` on the VM or GitHub Secrets.
