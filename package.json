@@ -1,0 +1,27 @@
+{
+  "name": "ytstack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One CLI and one MCP server for four open-source YouTube automation stacks plus Google Workspace.",
+  "bin": {
+    "yt": "bin/yt.mjs"
+  },
+  "scripts": {
+    "mcp": "node mcp/server.mjs",
+    "connect": "node mcp/google-auth.mjs connect",
+    "google:status": "node mcp/google-auth.mjs status",
+    "tools": "node bin/yt.mjs tools"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "google-auth-library": "^10.0.0",
+    "googleapis": "^173.0.0"
+  },
+  "devDependencies": {
+    "@openai/codex": "^0.180.0"
+  }
+}

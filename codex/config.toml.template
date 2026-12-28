@@ -1,0 +1,30 @@
+# Codex CLI config for the "free Codex" setup.
+# ./yt codex fills in __MODEL__ and __ROOT__ and writes .codex-home/config.toml.
+# The OpenRouter key is read from the OPENROUTER_API_KEY environment variable and
+# is never written into this file.
+
+model = "__MODEL__"
+model_provider = "openrouter"
+model_reasoning_effort = "medium"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+project_doc_max_bytes = 65536
+
+[sandbox_workspace_write]
+# Let the agent run ./yt pipeline commands that need the network (trends, Google APIs).
+network_access = true
+
+[model_providers.openrouter]
+name = "OpenRouter"
+base_url = "https://openrouter.ai/api/v1"
+wire_api = "responses"
+
+[model_providers.openrouter.auth]
+# Command-based auth lets Codex read OpenRouter's model catalog (context and limits).
+command = "node"
+args = ["-e", "process.stdout.write(process.env.OPENROUTER_API_KEY || '')"]
+
+[mcp_servers.ytstack]
+command = "node"
+args = ["__ROOT__/mcp/server.mjs"]
+cwd = "__ROOT__"

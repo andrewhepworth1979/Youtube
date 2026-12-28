@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ytstack panel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6b4a'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0c0f14;
+    --panel: #141821;
+    --panel2: #1a1f2b;
+    --line: #272e3d;
+    --text: #eef1f6;
+    --muted: #9aa6b8;
+    --accent: #ff6b4a;
+    --accent2: #ffd166;
+    --good: #5bd68a;
+    --bad: #ff7b7b;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 15% -10%, #1b2233 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  a { color: var(--accent2); }
+  code, pre { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+  code { background: #0e121a; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 0.9em; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 70px; }
+  header.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #ff4d4d, #ff9f43); color: #fff; font-size: 20px; flex: none;
+  }
+  .top h1 { font-size: 22px; margin: 0; letter-spacing: -0.2px; }
+  .top p { margin: 0; color: var(--muted); font-size: 13px; }
+  .top .spacer { flex: 1; }
+  button, select, input, textarea {
+    font: inherit; color: var(--text); background: #0f131b; border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 12px;
+  }
+  button { cursor: pointer; background: linear-gradient(135deg, #ff5a3c, #ff8b4a); border: 0; color: #fff; font-weight: 600; }
+  button:hover { filter: brightness(1.08); }
+  button:disabled { opacity: 0.55; cursor: not-allowed; filter: none; }
+  button.ghost { background: var(--panel2); border: 1px solid var(--line); color: var(--text); font-weight: 500; }
+  textarea { width: 100%; resize: vertical; min-height: 74px; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .stat .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .stat .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .stat .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .good { color: var(--good); }
+  .bad { color: var(--bad); }
+  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 4px; }
+  .card .hint { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row > input[type="text"] { flex: 1; min-width: 180px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field input { width: 100%; }
+  pre.out {
+    background: #0a0d13; border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+    font-size: 12.5px; white-space: pre-wrap; word-break: break-word; margin: 12px 0 0; max-height: 260px; overflow: auto;
+  }
+  pre.out:empty { display: none; }
+  .demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .demo { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .demo video { width: 100%; aspect-ratio: 9 / 16; max-height: 360px; background: #000; object-fit: contain; display: block; }
+  .demo .meta { padding: 10px 12px 12px; }
+  .demo .meta strong { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .demo .meta span { color: var(--muted); font-size: 12px; }
+  .projects { display: flex; flex-direction: column; gap: 10px; }
+  .project { display: flex; gap: 12px; align-items: center; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .project img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; background: #000; flex: none; }
+  .project .info { min-width: 0; flex: 1; }
+  .project .info strong { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .project .info span { color: var(--muted); font-size: 12px; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11.5px; background: #223047; color: #b9d4ff; }
+  .pill.ok { background: #173424; color: #8ff0b6; }
+  .pill.dim { background: #232833; color: var(--muted); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px; font-size: 12.5px; cursor: pointer; color: var(--text); }
+  .chip.active { background: #33231f; border-color: #7a3d2c; color: #ffc7b5; }
+  .tool-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 8px; max-height: 330px; overflow: auto; padding-right: 4px; }
+  .tool { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+  .tool code { background: transparent; border: 0; padding: 0; color: var(--accent2); font-size: 12.5px; }
+  .tool p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+  .skill-list { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow: auto; }
+  .skill-list li { border-bottom: 1px solid var(--line); }
+  .skill-list button { width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0; color: var(--text); font-weight: 400; padding: 7px 4px; font-size: 13px; }
+  .skill-list button:hover { background: var(--panel2); }
+  .result-video { margin-top: 12px; }
+  .result-video video { width: 100%; max-height: 420px; border-radius: 12px; background: #000; }
+  .empty { color: var(--muted); font-size: 13px; }
+  .small { font-size: 12px; color: var(--muted); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 28px; }
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">&#9654;</div>
+    <div>
+      <h1>ytstack panel</h1>
+      <p>Four YouTube stacks plus Google Workspace, behind one command and one MCP server.</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="ghost" id="refreshBtn" type="button">Refresh</button>
+  </header>
+
+  <section class="stats" id="stats">
+    <div class="stat"><div class="label">MCP tools</div><div class="value" id="statTools">&hellip;</div><div class="sub" id="statToolsSub">loading</div></div>
+    <div class="stat"><div class="label">Skill files</div><div class="value" id="statSkills">&hellip;</div><div class="sub" id="statSkillsSub">loading</div></div>
+    <div class="stat"><div class="label">Google sign-in</div><div class="value" id="statGoogle">&hellip;</div><div class="sub" id="statGoogleSub">loading</div></div>
+    <div class="stat"><div class="label">Local runtime</div><div class="value" id="statRuntime">&hellip;</div><div class="sub" id="statRuntimeSub">loading</div></div>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="card" id="make">
+        <h2>Make a video</h2>
+        <p class="hint">Free local build: idea, script, images, voice, edit, thumbnail and SEO. It stops before upload so you can watch the result.</p>
+        <div class="row">
+          <input type="text" id="topic" maxlength="200" placeholder="Topic hint, for example: why remote workers lose focus at 2pm">
+          <select id="format" aria-label="Video format">
+            <option value="short">Short (9:16)</option>
+            <option value="long">Long (16:9)</option>
+          </select>
+          <button id="makeBtn" type="button">Create video</button>
+        </div>
+        <p class="small" id="makeNote" style="margin:10px 0 0">A Short usually takes 1 to 3 minutes on this machine.</p>
+        <pre class="out" id="jobLog"></pre>
+        <div class="result-video" id="jobResult"></div>
+      </section>
+
+      <section class="card" id="demos">
+        <h2>Rendered demo videos</h2>
+        <p class="hint">These files are already in the workspace. Press play to watch one.</p>
+        <div class="demos" id="demoGrid"><p class="empty">Loading&hellip;</p></div>
+      </section>
+
+      <section class="card" id="projects">
+        <h2>Studio projects</h2>
+        <p class="hint">Finished and in-progress builds from the Python studio.</p>
+        <div class="projects" id="projectList"><p class="empty">Loading&hellip;</p></div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card" id="try">
+        <h2>Try the tools</h2>
+        <p class="hint">These run right now and need no API key.</p>
+        <div class="field">
+          <label for="hookInput">Hook scorer &mdash; write an opening line</label>
+          <textarea id="hookInput">You lose 2 hours every day and do not notice</textarea>
+        </div>
+        <button id="hookBtn" type="button">Score hook</button>
+        <pre class="out" id="hookOut"></pre>
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <div class="field">
+          <label for="titleInput">Title</label>
+          <input type="text" id="titleInput" value="Why remote workers lose focus at 2pm">
+        </div>
+        <div class="field">
+          <label for="thumbInput">Thumbnail text (2 to 4 words)</label>
+          <input type="text" id="thumbInput" value="2PM SLUMP">
+        </div>
+        <button id="lintBtn" type="button">Lint title and thumbnail</button>
+        <pre class="out" id="lintOut"></pre>
+      </section>
+
+      <section class="card" id="google">
+        <h2>Google and YouTube sign-in</h2>
+        <p class="hint">One sign-in connects YouTube upload, YouTube analytics, Gmail, Drive, Calendar, Docs and Sheets.</p>
+        <div id="googleBox"><p class="empty">Loading&hellip;</p></div>
+      </section>
+
+      <section class="card" id="tools">
+        <h2>MCP tools</h2>
+        <p class="hint">One stdio server exposes these to any agent.</p>
+        <div class="chips" id="toolChips"></div>
+        <input type="text" id="toolSearch" placeholder="Filter tools by name or word" style="width:100%;margin-bottom:10px">
+        <div class="tool-list" id="toolList"></div>
+      </section>
+
+      <section class="card" id="skills">
+        <h2>Skill library</h2>
+        <p class="hint">Playbooks and references the agent can read. Click one to open it.</p>
+        <input type="text" id="skillSearch" placeholder="Filter skills" style="width:100%;margin-bottom:8px">
+        <ul class="skill-list" id="skillList"></ul>
+        <pre class="out" id="skillOut"></pre>
+      </section>
+    </div>
+  </div>
+
+  <footer>Runs on your machine only. Nothing is uploaded or sent without your action.</footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let state = { status: null, activeGroup: "All", poll: null };
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ("Request failed: " + res.status));
+  return data;
+}
+
+function setPill(id, text, cls) {
+  $(id).innerHTML = '<span class="pill ' + (cls || "") + '">' + esc(text) + "</span>";
+}
+
+function renderStatus(s) {
+  state.status = s;
+  $("statTools").textContent = s.tools.count || "0";
+  $("statToolsSub").textContent = Object.keys(s.tools.groups || {}).length + " groups";
+  $("statSkills").textContent = s.skills.count;
+  $("statSkillsSub").textContent = s.skills.playbooks + " playbooks";
+  const g = s.google;
+  $("statGoogle").textContent = g.connected ? "Connected" : "Not connected";
+  $("statGoogle").className = "value " + (g.connected ? "good" : "bad");
+  $("statGoogleSub").textContent = g.has_oauth_client ? "OAuth client found" : "OAuth client missing";
+  const rt = s.runtime;
+  const okCount = [rt.python, rt.ffmpeg, s.tools.count > 0].filter(Boolean).length;
+  $("statRuntime").textContent = okCount + " / 3 ready";
+  $("statRuntimeSub").textContent = "Node " + rt.node + (rt.python ? " · Python" : "") + (rt.ffmpeg ? " · FFmpeg" : "");
+
+  renderGoogle(g);
+  renderDemos(s.demos);
+  renderProjects(s.projects);
+  renderTools();
+  renderSkills();
+  if (s.runningJob) {
+    showJob(s.runningJob);
+    startPolling(s.runningJob.id);
+  }
+}
+
+function renderGoogle(g) {
+  const rows = [];
+  rows.push("<p>" + (g.connected
+    ? '<span class="pill ok">Connected</span> One token is saved for all tools.'
+    : '<span class="pill dim">Not connected</span> Local tools still work without Google.') + "</p>");
+  if (g.has_oauth_client) rows.push('<p class="small">OAuth client: <code>' + esc(g.oauth_client_path) + "</code></p>");
+  else rows.push('<p class="small">Save a Desktop app OAuth client JSON as <code>YT_CLIENT_SECRET_JSON</code> in project secrets, or at <code>' + esc(g.expected_oauth_client_path) + "</code>.</p>");
+  if (g.has_token) {
+    const services = Object.entries(g.services || {}).map(([k, v]) => '<span class="pill ' + (v ? "ok" : "dim") + '">' + esc(k) + "</span>").join(" ");
+    rows.push('<div class="chips" style="margin:8px 0 0">' + services + "</div>");
+  } else {
+    rows.push('<p class="small">Steps: get a client JSON from <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud credentials</a>, save it, then run <code>./yt connect --url-only</code> and open the link.</p>');
+  }
+  $("googleBox").innerHTML = rows.join("");
+}
+
+function demoCard(d) {
+  return '<div class="demo"><video controls preload="metadata" playsinline' + (d.thumb ? ' poster="' + esc(d.thumb) + '"' : "") +
+    ' src="' + esc(d.url) + '"></video><div class="meta"><strong title="' + esc(d.title) + '">' + esc(d.title) + '</strong><span>' + esc(d.note || "") +
+    '</span><br><a class="small" href="' + esc(d.url) + '" download>Download MP4</a></div></div>';
+}
+
+function renderDemos(demos) {
+  $("demoGrid").innerHTML = demos.length ? demos.map(demoCard).join("") : '<p class="empty">No rendered videos yet. Make one above.</p>';
+}
+
+function renderProjects(projects) {
+  if (!projects.length) {
+    $("projectList").innerHTML = '<p class="empty">No studio projects yet.</p>';
+    return;
+  }
+  $("projectList").innerHTML = projects.map((p) => {
+    const v = p.videos[0];
+    const thumb = p.thumb ? '<img src="' + esc(p.thumb) + '" alt="">' : '<div style="width:54px;height:54px;border-radius:8px;background:#0a0d13;flex:none"></div>';
+    const meta = [p.format, (v && v.duration ? Number(v.duration).toFixed(1) + "s" : ""), (v ? v.size_mb.toFixed(1) + " MB" : "no MP4")].filter(Boolean).join(" · ");
+    return '<div class="project">' + thumb + '<div class="info"><strong title="' + esc(p.title) + '">' + esc(p.title) + '</strong><span>' + esc(p.id + " · " + meta) +
+      '</span></div><span class="pill' + (p.status === "ready_for_review" || p.status === "approved" ? " ok" : " dim") + '">' + esc(p.status || "draft") + "</span>" +
+      (v ? '<a class="small" href="' + esc(v.url) + '" target="_blank" rel="noopener">Open</a>' : "") + "</div>";
+  }).join("");
+}
+
+function renderTools() {
+  const s = state.status;
+  if (!s) return;
+  const groups = ["All", ...Object.keys(s.tools.groups || {})];
+  $("toolChips").innerHTML = groups.map((g) => {
+    const count = g === "All" ? s.tools.count : (s.tools.groups[g] || []).length;
+    return '<button type="button" class="chip' + (state.activeGroup === g ? " active" : "") + '" data-group="' + esc(g) + '">' + esc(g) + " (" + count + ")</button>";
+  }).join("");
+  const q = $("toolSearch").value.trim().toLowerCase();
+  const list = s.tools.list.filter((t) => (state.activeGroup === "All" || t.group === state.activeGroup) &&
+    (!q || t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q)));
+  $("toolList").innerHTML = list.length
+    ? list.map((t) => '<div class="tool"><code>' + esc(t.name) + "</code><p>" + esc(t.description) + "</p></div>").join("")
+    : '<p class="empty">No tools match that filter.</p>';
+}
+
+function renderSkills() {
+  const s = state.status;
+  if (!s) return;
+  const q = $("skillSearch").value.trim().toLowerCase();
+  const list = s.skills.names.filter((n) => !q || n.toLowerCase().includes(q));
+  $("skillList").innerHTML = list.slice(0, 120).map((n) => '<li><button type="button" data-skill="' + esc(n) + '">' + esc(n) + "</button></li>").join("") ||
+    '<li class="empty" style="padding:8px">No skills match.</li>';
+}
+
+function showJob(job) {
+  $("jobLog").textContent = (job.log || "").trim();
+  $("jobLog").scrollTop = $("jobLog").scrollHeight;
+  $("jobResult").innerHTML = "";
+  if (job.status === "running") {
+    $("makeNote").textContent = "Working... " + job.elapsed + "s elapsed. Topic: " + (job.started_with || "");
+    $("makeBtn").disabled = true;
+    $("makeBtn").textContent = "Building...";
+    return;
+  }
+  $("makeBtn").disabled = false;
+  $("makeBtn").textContent = "Create video";
+  if (job.status === "done" && job.project) {
+    $("makeNote").textContent = "Done in " + job.elapsed + "s. Watch the video, then decide if you want to keep it.";
+    const p = job.project;
+    const vid = p.videos[0];
+    let html = '<video controls playsinline' + (p.thumb ? ' poster="' + esc(p.thumb) + '"' : "") + ' src="' + esc(vid.url) + '"></video>';
+    html += '<p class="small" style="margin:8px 0 0"><strong>' + esc(p.title) + "</strong><br>" +
+      (p.seo && p.seo.title ? "SEO title: " + esc(p.seo.title) + "<br>" : "") +
+      '<a href="' + esc(vid.url) + '" download>Download MP4</a></p>';
+    $("jobResult").innerHTML = html;
+  } else if (job.status === "failed") {
+    $("makeNote").textContent = "Build failed: " + (job.error || "unknown error");
+  }
+}
+
+function startPolling(jobId) {
+  if (state.poll) clearInterval(state.poll);
+  state.poll = setInterval(async () => {
+    try {
+      const job = await api("/api/jobs/" + encodeURIComponent(jobId));
+      showJob(job);
+      if (job.status !== "running") {
+        clearInterval(state.poll);
+        state.poll = null;
+        refresh();
+      }
+    } catch (e) {
+      clearInterval(state.poll);
+      state.poll = null;
+      $("makeNote").textContent = "Could not read job status: " + e.message;
+    }
+  }, 1500);
+}
+
+async function startMake() {
+  $("makeBtn").disabled = true;
+  $("jobLog").textContent = "";
+  $("jobResult").innerHTML = "";
+  $("makeNote").textContent = "Starting build...";
+  try {
+    const job = await api("/api/make", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic: $("topic").value, format: $("format").value }),
+    });
+    showJob(job);
+    startPolling(job.id);
+  } catch (e) {
+    $("makeNote").textContent = "Could not start: " + e.message;
+    $("makeBtn").disabled = false;
+    $("makeBtn").textContent = "Create video";
+  }
+}
+
+async function refresh() {
+  try {
+    const s = await api("/api/status");
+    renderStatus(s);
+  } catch (e) {
+    $("statTools").textContent = "?";
+    $("statToolsSub").textContent = e.message;
+  }
+}
+
+$("refreshBtn").addEventListener("click", refresh);
+$("makeBtn").addEventListener("click", startMake);
+$("topic").addEventListener("keydown", (e) => { if (e.key === "Enter") startMake(); });
+
+$("hookBtn").addEventListener("click", async () => {
+  $("hookOut").textContent = "Scoring...";
+  try {
+    const r = await api("/api/hook", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hook: $("hookInput").value }) });
+    $("hookOut").textContent = r.output || "(no output)";
+  } catch (e) {
+    $("hookOut").textContent = "Error: " + e.message;
+  }
+});
+
+$("lintBtn").addEventListener("click", async () => {
+  $("lintOut").textContent = "Checking...";
+  try {
+    const r = await api("/api/title-lint", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: $("titleInput").value, thumb: $("thumbInput").value }) });
+    $("lintOut").textContent = r.output || "(no output)";
+  } catch (e) {
+    $("lintOut").textContent = "Error: " + e.message;
+  }
+});
+
+$("toolChips").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-group]");
+  if (!btn) return;
+  state.activeGroup = btn.getAttribute("data-group");
+  renderTools();
+});
+$("toolSearch").addEventListener("input", renderTools);
+$("skillSearch").addEventListener("input", renderSkills);
+
+$("skillList").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-skill]");
+  if (!btn) return;
+  const name = btn.getAttribute("data-skill");
+  $("skillOut").textContent = "Opening " + name + "...";
+  try {
+    const r = await api("/api/skill?name=" + encodeURIComponent(name));
+    $("skillOut").textContent = r.output || "(empty)";
+  } catch (err) {
+    $("skillOut").textContent = "Error: " + err.message;
+  }
+});
+
+refresh();
+</script>
+</body>
+</html>
