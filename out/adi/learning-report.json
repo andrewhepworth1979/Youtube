@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-28T22:34:14.460Z",
+  "days": 7,
+  "weekly": true,
+  "data_status": {
+    "retention": "none",
+    "analytics": "none",
+    "projects": 0,
+    "briefs": 0,
+    "built_services": []
+  },
+  "retention": null,
+  "analytics": null,
+  "rules_added": [],
+  "notes": [],
+  "warnings": [],
+  "next_briefs": [],
+  "next_actions": [
+    "No calendar gaps from local files. If the ADI engine is not in this repo yet, it is pushed separately; add briefs in channel/adi-services.json.",
+    "Run ./yt gate <project> on anything new before it moves forward.",
+    "No fresh Google analytics in this run. Export a retention CSV from YouTube Studio and run ./yt learn --retention <file> (or connect Google with ./yt connect)."
+  ]
+}
