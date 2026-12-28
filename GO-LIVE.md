@@ -71,6 +71,15 @@ Steps from your pasted guide; do them in your own browser:
 - [ ] Export retention and analytics to `data/` after the first uploads and run `./yt learn --retention data/retention/<file>.csv --duration <seconds>`. The rules will start coming from your real numbers.
 - [ ] Auto-public stays **off** until you choose otherwise. To turn it on later you must do both: set `"approval": { "auto_public": true }` in `channel/plan.json` **and** set `YT_ALLOW_AUTO_PUBLIC=yes` on the machine or workflow. Until both are set, every public release waits for your yes.
 
+## 6b. App releases (download link for anyone)
+
+Every new ADI Studio build goes on GitHub Releases with the zip attached.
+
+- [ ] Download page: https://github.com/andrewhepworth1979/Youtube/releases (latest: `v0.1.0`).
+- [ ] To publish a new version: change `desktop/APP_VERSION` (for example `v0.1.1`) and push to `main`, or push a tag `v0.1.1`. The `.github/workflows/release-app.yml` workflow builds `ADI-Studio-win64.zip` and attaches it to the release.
+- [ ] Manual way: `bash tools/build-app.sh`, then create a release for the new tag and upload `dist/ADI-Studio-win64.zip`.
+- [ ] Check the zip is on the Releases page before you share the link.
+
 ## 7. Weekly rhythm (15 minutes)
 
 - Monday: `./yt swarm run --weekly`, read `out/swarm/<date>/report.md`, check `out/swarm/<date>/publish-checklist.md`.
