@@ -1,0 +1,89 @@
+name: ADI Studio release (Windows app)
+
+# Builds the ADI Studio Windows zip and attaches it to a GitHub Release, so the
+# owner or anyone can download it from the Releases page:
+#   https://github.com/andrewhepworth1979/Youtube/releases
+#
+# Runs when:
+#  - a tag like v0.1.0 is pushed
+#  - main changes in the app files (desktop/, patches/, tools/build-app.sh,
+#    tools/bootstrap-vendor.sh, this workflow, desktop/APP_VERSION)
+#  - started by hand (give a tag, or leave blank to use desktop/APP_VERSION)
+# Uses no keys.
+
+on:
+  push:
+    tags:
+      - "v*"
+    branches:
+      - main
+    paths:
+      - "desktop/**"
+      - "patches/**"
+      - "tools/build-app.sh"
+      - "tools/bootstrap-vendor.sh"
+      - ".github/workflows/release-app.yml"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.1.1 (blank uses desktop/APP_VERSION)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adi-studio-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Pick the release tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -e
+          if [ -n "${INPUT_TAG:-}" ]; then
+            TAG="$INPUT_TAG"
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            TAG="$(tr -d '[:space:]' < desktop/APP_VERSION)"
+          fi
+          test -n "$TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $TAG"
+
+      - name: Clone vendor repos and apply the ADI Studio rebrand
+        run: bash tools/bootstrap-vendor.sh
+
+      - name: Build the Windows package
+        run: bash tools/build-app.sh
+
+      - name: Publish release with the zip attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -e
+          test -f dist/ADI-Studio-win64.zip
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/ADI-Studio-win64.zip --clobber
+          else
+            gh release create "$TAG" dist/ADI-Studio-win64.zip \
+              --target "$GITHUB_SHA" \
+              --title "ADI Studio $TAG (Windows)" \
+              --notes "ADI Communications Studio for Windows (64-bit). Unzip, then run ADI Studio.exe. If it does nothing, run Start ADI Studio.bat. See README.txt inside. No keys included. Nothing uploads or publishes without your approval."
+          fi
+          gh release view "$TAG" --json url,assets
