@@ -1,0 +1,221 @@
+diff --git a/dashboard/app.js b/dashboard/app.js
+index cd5353a..c31177c 100644
+--- a/dashboard/app.js
++++ b/dashboard/app.js
+@@ -535,7 +535,7 @@ function renderChannelSnapshot(snapshot) {
+   if (!snapshot.available) {
+     $('#channel-snapshot-title').textContent = 'Channel snapshot';
+     container.innerHTML = empty(snapshot.reason || 'Channel statistics are unavailable.');
+-    note.textContent = 'Whole-channel totals from YouTube, including videos published outside YouTube Automation Agent.';
++    note.textContent = 'Whole-channel totals from YouTube, including videos published outside ADI Communications Studio.';
+     return;
+   }
+   // null means YouTube did not provide the value; it is shown as unavailable, never as 0.
+@@ -559,7 +559,7 @@ function renderChannelSnapshot(snapshot) {
+     html += `<div class="empty">${escapeHTML(recent.reason || '28-day analytics are unavailable.')}${recent.activationUrl ? ` <a href="${escapeHTML(recent.activationUrl)}" target="_blank" rel="noopener noreferrer">Enable YouTube Analytics API</a>` : ''}</div>`;
+   }
+   container.innerHTML = html;
+-  note.textContent = 'Whole-channel totals from YouTube, including videos published outside YouTube Automation Agent. Analytics data lags about two days.';
++  note.textContent = 'Whole-channel totals from YouTube, including videos published outside ADI Communications Studio. Analytics data lags about two days.';
+ }
+ 
+ function formatOutcomeValue(value, kind = 'number', currency = 'USD') {
+@@ -646,7 +646,7 @@ function renderLearning(learning = {}) {
+           ${item.status !== 'rejected' ? `<button class="text-button" data-learning-action="reject" data-learning-id="${escapeHTML(item.id)}">Reject</button>` : ''}
+         </span>
+       </div>
+-    </article>`).join('') : empty('No recommendation yet. YouTube Automation Agent needs at least two real, sufficiently exposed measurements.');
++    </article>`).join('') : empty('No recommendation yet. ADI Communications Studio needs at least two real, sufficiently exposed measurements.');
+ }
+ 
+ function renderGrowthExperiments(summary = {}) {
+@@ -914,7 +914,7 @@ function renderActivation(activation = {}) {
+   if (milestones.firstRealVideo?.achieved) {
+     container.insertAdjacentHTML('beforeend', `
+       <div class="activation-share">
+-        <span>Made something real with YouTube Automation Agent?</span>
++        <span>Made something real with ADI Communications Studio?</span>
+         <a class="button secondary small" href="https://github.com/darkzOGx/youtube-automation-agent/discussions/new?category=show-and-tell" target="_blank" rel="noreferrer">Share what you built</a>
+       </div>`);
+   }
+@@ -1103,7 +1103,7 @@ function switchView(view) {
+       item.setAttribute('aria-current', 'page');
+       const title = item.querySelector('span').textContent;
+       $('#view-title').textContent = title;
+-      document.title = `${title} · YouTube Automation Agent`;
++      document.title = `${title} · ADI Communications Studio`;
+     } else item.removeAttribute('aria-current');
+   }
+   $$('.view').forEach(item => item.classList.toggle('active', item.id === `${view}-view`));
+@@ -1797,7 +1797,7 @@ document.addEventListener('click', async event => {
+     const id = experiment.dataset.experimentId;
+     const prompts = {
+       approve: 'Approve this complete experiment plan? This does not change YouTube yet.',
+-      start: 'Start this live test? YouTube Automation Agent will rotate only the approved arms and restore the control before asking you to adopt a winner.',
++      start: 'Start this live test? ADI Communications Studio will rotate only the approved arms and restore the control before asking you to adopt a winner.',
+       adopt: 'Adopt the evidence-backed winner on YouTube and approve its learning for future plans?',
+       cancel: 'Cancel this experiment and restore the control title and thumbnail?'
+     };
+diff --git a/dashboard/index.html b/dashboard/index.html
+index 6603cde..8d16dd9 100644
+--- a/dashboard/index.html
++++ b/dashboard/index.html
+@@ -4,8 +4,8 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="color-scheme" content="dark">
+-  <meta name="theme-color" content="#101114">
+-  <title>YouTube Automation Agent</title>
++  <meta name="theme-color" content="#0F0F0F">
++  <title>ADI Communications Studio</title>
+   <link rel="icon" href="/mark.svg">
+   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+   <link rel="stylesheet" href="/styles.css">
+@@ -41,7 +41,7 @@
+   <div class="app-shell">
+     <aside class="sidebar" id="sidebar" aria-label="Studio navigation">
+       <div class="brand-row">
+-        <a class="brand" href="#overview" data-go="overview" aria-label="YouTube Automation Agent home"><img src="/mark.svg" width="33" height="33" alt="">YT Agent</a>
++        <a class="brand" href="#overview" data-go="overview" aria-label="ADI Communications Studio home"><img src="/mark.svg" width="33" height="33" alt="">ADI Studio</a>
+         <button id="close-menu" class="icon-button" aria-label="Close navigation"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+       </div>
+       <div class="channel-picker">
+@@ -68,6 +68,7 @@
+       <div class="sidebar-footer">
+         <div class="system-pill"><i id="system-dot"></i><strong id="system-label">Connecting…</strong><span class="console-version"></span></div>
+         <p id="system-note"></p>
++        <p class="brand-tag">ADI Communications · adicommunications.co.uk</p>
+         <button id="automation-toggle" class="button secondary full" disabled>Pause automation</button>
+       </div>
+     </aside>
+@@ -262,7 +263,7 @@
+         <article class="panel channel-snapshot">
+           <div class="panel-heading"><div><p class="eyebrow">YOUR CHANNEL ON YOUTUBE</p><h2 id="channel-snapshot-title">Channel snapshot</h2></div><button id="channel-snapshot-refresh" class="button secondary small" type="button">Refresh</button></div>
+           <div id="channel-snapshot" class="baseline-grid channel-snapshot-grid"></div>
+-          <p id="channel-snapshot-note" class="callout">Whole-channel totals from YouTube, including videos published outside YouTube Automation Agent.</p>
++          <p id="channel-snapshot-note" class="callout">Whole-channel totals from YouTube, including videos published outside ADI Communications Studio.</p>
+         </article>
+         <div class="stats-grid analytics-stats">
+           <article class="stat"><span>Analyzed videos</span><strong id="analytics-total">—</strong><small>last 30 days</small></article>
+diff --git a/dashboard/mark.svg b/dashboard/mark.svg
+index b61f476..f32370c 100644
+--- a/dashboard/mark.svg
++++ b/dashboard/mark.svg
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="#ff693d"><path d="M3 5.8C3 4.2 4.8 3.25 6.2 4.07L26.8 16.2a2.08 2.08 0 0 1 0 3.6L6.2 31.93C4.8 32.75 3 31.8 3 30.2v-6.55L12.7 18 3 12.35z"/><path d="M14.2 4 32 14.55c2.65 1.5 2.65 5.4 0 6.9L14.2 32" fill="none" stroke="#ff693d" stroke-width="3.2" stroke-linecap="round"/></svg>
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="#ff0000"><path d="M3 5.8C3 4.2 4.8 3.25 6.2 4.07L26.8 16.2a2.08 2.08 0 0 1 0 3.6L6.2 31.93C4.8 32.75 3 31.8 3 30.2v-6.55L12.7 18 3 12.35z"/><path d="M14.2 4 32 14.55c2.65 1.5 2.65 5.4 0 6.9L14.2 32" fill="none" stroke="#ff0000" stroke-width="3.2" stroke-linecap="round"/></svg>
+diff --git a/dashboard/styles.css b/dashboard/styles.css
+index 73fad9b..a841d30 100644
+--- a/dashboard/styles.css
++++ b/dashboard/styles.css
+@@ -6,19 +6,19 @@
+   font-display: swap;
+ }
+ :root {
+-  --bg: #101114;
+-  --panel: #1a1b1f;
++  --bg: #0f0f0f;
++  --panel: #181818;
+   --surface-1: var(--panel);
+-  --surface-2: #212227;
+-  --surface-3: #2b2c32;
+-  --surface-inset: #141519;
+-  --line: #2c2d32;
+-  --line-strong: #3c3d44;
++  --surface-2: #222222;
++  --surface-3: #2e2e2e;
++  --surface-inset: #121212;
++  --line: #303030;
++  --line-strong: #3f3f3f;
+   --text: #f6f6f7;
+   --text-2: #ccced5;
+   --muted: #a0a3ae;
+-  --accent: #ff7045;
+-  --accent-soft: #ff693d20;
++  --accent: #ff0000;
++  --accent-soft: #ff000020;
+   --red: #ff7780;
+   --red-hot: #ff8589;
+   --red-soft: #ff61701c;
+@@ -37,7 +37,7 @@
+   --gutter: clamp(24px,3vw,52px);
+   --gap: 18px;
+   --shadow-pop: 0 18px 70px #0008;
+-  --ring: 0 0 0 3px #ff704533;
++  --ring: 0 0 0 3px #ff000033;
+   --font-sans: Inter, system-ui, "Segoe UI", sans-serif;
+   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+   font-family: var(--font-sans);
+@@ -48,7 +48,7 @@
+ * { box-sizing: border-box; min-width: 0; }
+ body { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+ body:has(dialog[open]), body.menu-open { overflow: hidden; }
+-::selection { background: #ff704555; }
++::selection { background: #ff000055; }
+ [hidden] { display: none !important; }
+ .symbols { position: absolute; }
+ .icon {
+@@ -106,12 +106,12 @@ button, a.button { transition: background-color .14s, color .14s, border-color .
+ }
+ .nav-item .icon { width: 18px; height: 18px; }
+ .nav-item:hover { background: var(--surface-2); color: var(--text); }
+-.nav-item.active { background: var(--accent-soft); color: #ff8059; font-weight: 600; }
++.nav-item.active { background: var(--accent-soft); color: #ffffff; font-weight: 600; }
+ .badge {
+   margin-left: auto; padding: 1px 6px; border-radius: 6px; min-width: 21px; font-weight: 580;
+-  font-size: 11px; background: #2c2d32; color: var(--text-2); text-align: center;
++  font-size: 11px; background: #303030; color: var(--text-2); text-align: center;
+ }
+-#review-badge { color: #ff906e; background: #ff704520; }
++#review-badge { color: #ff4d4d; background: #ff000020; }
+ .sidebar-footer { margin-top: auto; padding: 26px 8px 0; }
+ .system-pill { gap: 9px; padding: 17px 0 0; border-top: 1px solid var(--line); font-size: 12.5px; }
+ .system-pill strong { font-weight: 540; }
+@@ -139,7 +139,7 @@ main { width: 100%; max-width: 1550px; margin: 0 auto; padding: 0 var(--gutter)
+   border-radius: var(--radius-sm); border: 1px solid transparent; font-size: 13px; font-weight: 580;
+   padding: 9px 15px; min-height: 40px; line-height: 1.4; letter-spacing: -.01em;
+ }
+-.button.primary { background: var(--accent); color: #21120e; font-weight: 640; }
++.button.primary { background: var(--accent); color: #ffffff; font-weight: 640; }
+ .button.primary:hover:enabled, a.button.primary:hover { background: #ff865f; }
+ .button.secondary, .icon-button, .close-button, .kbd-trigger { background: var(--surface-2); border-color: var(--line-strong); color: var(--text); }
+ .button.secondary:hover:enabled, a.button.secondary:hover, .icon-button:hover, .close-button:hover, .kbd-trigger:hover {
+@@ -226,7 +226,7 @@ button.stat:hover, .review-card:hover { background: #202126; border-color: #4445
+ .review-meta { padding: 15px 17px 16px; flex: 1; display: flex; flex-direction: column; width: 100%; }
+ .review-meta > strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; line-height: 1.4; font-weight: 590; font-size: 15px; letter-spacing: -.014em; margin-bottom: 17px; }
+ .review-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; }
+-.review-bottom .button { background: #2b2c32; }
++.review-bottom .button { background: #2e2e2e; }
+ .review-bottom .button .icon { width: 14px; height: 14px; }
+ .review-card:hover .button { border-color: var(--accent); color: var(--accent); }
+ .checks { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); white-space: nowrap; }
+@@ -361,7 +361,7 @@ label:has(input:disabled) > span { color: var(--muted); }
+ #calendar-days button { position: relative; min-height: 44px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 550; font-variant-numeric: tabular-nums; }
+ #calendar-days button:disabled { cursor: default; opacity: 1; color: var(--muted); }
+ #calendar-days [aria-current="date"] { border: 1px solid var(--line-strong); }
+-#calendar-days button:enabled { background: var(--accent-soft); color: #ff906e; }
++#calendar-days button:enabled { background: var(--accent-soft); color: #ff4d4d; }
+ #calendar-days button:enabled:hover, #calendar-days [aria-pressed="true"]:enabled { background: var(--accent); color: var(--bg); }
+ #calendar-days i { position: absolute; bottom: 5px; left: calc(50% - 2px); width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
+ .operator-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .85fr); gap: 16px; align-items: start; }
+@@ -948,3 +948,7 @@ kbd { font-family: var(--font-sans); border: 1px solid var(--line-strong); paddi
+ #script-sources p { margin: 8px 0; }
+ #script-form .form-actions { position: sticky; bottom: 0; justify-content: space-between; padding-block: 12px; background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 24px var(--panel); }
+ #script-form :is(input, textarea) { scroll-margin-bottom: 90px; }
++
++.brand-tag { margin: 6px 0 0; font-size: 11px; color: var(--muted); letter-spacing: .01em; }
++.brand { color: var(--text); }
++.brand img { filter: drop-shadow(0 0 8px #ff000055); }
+diff --git a/index.js b/index.js
+index 5e9da3c..b6e466f 100644
+--- a/index.js
++++ b/index.js
+@@ -2598,7 +2598,7 @@ class YouTubeAutomationAgent {
+     const HOST = process.env.HOST || '127.0.0.1';
+     this.listenHost = HOST;
+     this.app.listen(PORT, HOST, () => {
+-      console.log(chalk.green(`\n✅ YouTube Automation Agent running on ${HOST}:${PORT}`));
++      console.log(chalk.green(`\n✅ ADI Communications Studio running on ${HOST}:${PORT}`));
+       if (!isLoopbackHost(HOST) && !process.env.API_KEY) {
+         console.log(chalk.yellow(`⚠️  HOST=${HOST} exposes the dashboard to your network without API_KEY. Set API_KEY in .env to protect generation, approval, and publishing routes.`));
+       }
