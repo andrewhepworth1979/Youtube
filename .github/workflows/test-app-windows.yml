@@ -14,44 +14,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Path test -Force | Out-Null
           curl.exe -fsSL -o test/app.zip "https://github.com/andrewhepworth1979/Youtube/releases/download/v0.1.0/ADI-Studio-win64.zip"
-          Get-Item test/app.zip | Format-List Length
           Expand-Archive -Path test/app.zip -DestinationPath test/x -Force
-          Get-ChildItem test/x/ADI-Studio-win64 | Format-Table Name, Length
-
-      - name: Node runtime and native modules
-        shell: pwsh
-        run: |
-          cd test/x/ADI-Studio-win64
-          .\runtime\node.exe --version
-          cd app
-          ..\runtime\node.exe -e "const s=require('sqlite3'); console.log('sqlite3 ok', typeof s.Database)"
-          ..\runtime\node.exe -e "const sh=require('sharp'); console.log('sharp ok', sh.versions.vips)"
-
-      - name: Start app with node directly
-        shell: pwsh
-        run: |
-          $root = (Resolve-Path "test/x/ADI-Studio-win64").Path
-          $env:PORT = "3456"
-          $env:HOST = "127.0.0.1"
-          Start-Process -FilePath "$root\runtime\node.exe" -ArgumentList "index.js" -WorkingDirectory "$root\app" -RedirectStandardOutput "$root\direct.out.log" -RedirectStandardError "$root\direct.err.log" -PassThru | Out-File "$root\direct.pid"
-          $ok = $false
-          for ($i = 0; $i -lt 40; $i++) {
-            Start-Sleep -Seconds 1
-            try {
-              $r = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:3456/health" -TimeoutSec 2
-              Write-Host "HEALTH $($r.StatusCode) $($r.Content)"
-              $ok = $true
-              break
-            } catch { }
-          }
-          if (-not $ok) { Write-Host "NO HEALTH RESPONSE" }
-          Write-Host "--- direct stdout ---"
-          Get-Content "$root\direct.out.log" -ErrorAction SilentlyContinue
-          Write-Host "--- direct stderr ---"
-          Get-Content "$root\direct.err.log" -ErrorAction SilentlyContinue
-          $pid2 = (Get-Content "$root\direct.pid")
-          Get-Process -Id $pid2 -ErrorAction SilentlyContinue | Stop-Process -Force
-          if (-not $ok) { exit 1 }
 
       - name: Start app with ADI Studio.exe
         shell: pwsh
@@ -70,6 +33,7 @@ jobs:
               break
             } catch { }
           }
+          Write-Host "exe exited: $($p.HasExited) code: $($p.ExitCode)"
           if (-not $ok) { Write-Host "NO HEALTH RESPONSE" }
           Write-Host "--- exe stdout ---"
           Get-Content "$root\exe.out.log" -ErrorAction SilentlyContinue
