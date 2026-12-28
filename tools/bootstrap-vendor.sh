@@ -31,4 +31,17 @@ clone_pin vendor/brain/openclaw-youtube-pipeline https://github.com/marco77x/ope
 clone_pin vendor/brain/youtube-channel-manager  https://github.com/meibraransari/youtube-channel-manager.git b1bd6e96f2008d43e690f7f1864b7f9a5e390c83 || true
 clone_pin vendor/brain/ytstudio-cli             https://github.com/jdwit/ytstudio-cli.git c31499ead4209a672cfcaa4f2895d7f49a94cd7d || true
 
+echo "==> Apply ADI Studio rebrand patch to vendor/aya"
+PATCH="$(pwd)/patches/adi-studio-rebrand.patch"
+if [ -f "$PATCH" ] && [ -d vendor/aya/.git ]; then
+  if git -C vendor/aya apply --check --reverse "$PATCH" 2>/dev/null; then
+    echo "    Rebrand already applied."
+  elif git -C vendor/aya apply --check "$PATCH" 2>/dev/null; then
+    git -C vendor/aya apply "$PATCH"
+    echo "    Rebrand applied."
+  else
+    echo "    WARN: could not apply $PATCH to vendor/aya (tree changed?). Build still works; see patches/README.md." >&2
+  fi
+fi
+
 echo "Vendor bootstrap done. Next: bash tools/setup.sh"

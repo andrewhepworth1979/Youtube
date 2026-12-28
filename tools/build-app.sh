@@ -18,6 +18,12 @@ tar -C vendor/aya -cf - \
   --exclude='tests' --exclude='reports' --exclude='.env' . | tar -xf - -C "$OUT/app"
 mkdir -p "$OUT/app/data" "$OUT/app/logs"
 
+# Apply the ADI Studio rebrand if vendor/aya does not have it yet (fresh clone).
+if ! grep -q 'ADI Communications Studio' "$OUT/app/dashboard/index.html" 2>/dev/null; then
+  echo "==> Apply ADI Studio rebrand patch"
+  (cd "$OUT/app" && git apply "$ROOT/patches/adi-studio-rebrand.patch")
+fi
+
 echo "==> Install Windows modules (win32-x64)"
 WINTMP="$(mktemp -d)"
 trap 'rm -rf "$WINTMP"' EXIT
