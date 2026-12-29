@@ -9,7 +9,17 @@ name: ADI Studio release (Windows app)
 #  - main changes in the app files (desktop/, patches/, tools/build-app.sh,
 #    tools/bootstrap-vendor.sh, this workflow, desktop/APP_VERSION)
 #  - started by hand (give a tag, or leave blank to use desktop/APP_VERSION)
-# Uses no keys.
+# Uses no keys, unless you add an optional RELEASE_TOKEN secret.
+#
+# Note on permissions: the built-in workflow token can create a release only
+# when the target commit does not change files under .github/workflows/.
+# A commit that edits this workflow is blocked with
+# "HTTP 403: Resource not accessible by integration".
+# So we create the release without --target first (GitHub uses the default
+# branch tip). If that fails, we retry with the default branch tip explicitly,
+# then with the run commit. To publish a tag on an older commit, or from
+# another workflow, set the optional secret RELEASE_TOKEN to a fine-grained
+# token with Contents: write and Workflows: write.
 
 on:
   push:
@@ -43,6 +53,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -73,17 +85,53 @@ jobs:
 
       - name: Publish release with the zip attached
         env:
-          GH_TOKEN: ${{ github.token }}
+          # Optional fallback: a secret token with Contents and Workflows write.
+          # The built-in token is used when the secret is not set.
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          set -e
+          set -euo pipefail
           test -f dist/ADI-Studio-win64.zip
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          NOTES="ADI Communications Studio for Windows (64-bit). Unzip, then run ADI Studio.exe. If it does nothing, run Start ADI Studio.bat. See README.txt inside. No keys included. Nothing uploads or publishes without your approval."
+
+          upload_zip() {
             gh release upload "$TAG" dist/ADI-Studio-win64.zip --clobber
-          else
-            gh release create "$TAG" dist/ADI-Studio-win64.zip \
-              --target "$GITHUB_SHA" \
-              --title "ADI Studio $TAG (Windows)" \
-              --notes "ADI Communications Studio for Windows (64-bit). Unzip, then run ADI Studio.exe. If it does nothing, run Start ADI Studio.bat. See README.txt inside. No keys included. Nothing uploads or publishes without your approval."
+            gh release view "$TAG" --json url,assets
+          }
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Uploading the zip."
+            upload_zip
+            exit 0
           fi
-          gh release view "$TAG" --json url,assets
+
+          create_release() {
+            gh release create "$TAG" dist/ADI-Studio-win64.zip \
+              --title "ADI Studio $TAG (Windows)" \
+              --notes "$NOTES" \
+              "$@"
+          }
+
+          DEFAULT_HEAD="$(git rev-parse origin/main 2>/dev/null || echo "$GITHUB_SHA")"
+
+          if create_release; then
+            echo "Created release $TAG on the default branch."
+          elif create_release --target "$DEFAULT_HEAD"; then
+            echo "Created release $TAG on the default branch tip."
+          elif create_release --target "$GITHUB_SHA"; then
+            echo "Created release $TAG on the run commit."
+          else
+            echo "::error::Could not create release $TAG with the workflow token. If this commit changes .github/workflows/, add a RELEASE_TOKEN secret (fine-grained token with Contents: write and Workflows: write) in the repository settings."
+            exit 1
+          fi
+
+          # If the release exists but the zip upload did not finish, send it now.
+          ASSETS="$(gh release view "$TAG" --json assets --jq '.assets[].name' || true)"
+          if ! echo "$ASSETS" | grep -qx "ADI-Studio-win64.zip"; then
+            upload_zip
+          else
+            gh release view "$TAG" --json url,assets
+          fi
+
+          ASSETS="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
+          echo "$ASSETS" | grep -qx "ADI-Studio-win64.zip"
